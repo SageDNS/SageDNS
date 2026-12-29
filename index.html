@@ -1,0 +1,3001 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sage Danışmanlık | Mülakata Değil, Geleceğine Hazırlan</title>
+  <link rel="icon" type="image/png" href="assets/sage-emblem.png" />
+  <style>
+    :root {
+      --bg-main: #f4f7f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #eaf0f4;
+      --navy: #0f2234;
+      --sage: #4a7c59;
+      --sage-dark: #376143;
+      --sage-soft: #e6f2ea;
+      --gold: #c59b27;
+      --text-main: #182635;
+      --text-muted: #5a6b7c;
+      --border: #dce4ec;
+      --danger: #d9534f;
+      --warning: #e09f3e;
+      --shadow: 0 10px 30px rgba(15, 34, 52, 0.07);
+      --radius: 14px;
+    }
+
+    body.dark-mode {
+      --bg-main: #0c141d;
+      --bg-card: #131f2c;
+      --bg-subtle: #1a293a;
+      --navy: #e8f0f7;
+      --sage: #63a375;
+      --sage-dark: #4d8a5e;
+      --sage-soft: rgba(99, 163, 117, 0.16);
+      --text-main: #e6edf3;
+      --text-muted: #98a9ba;
+      --border: #243649;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 10px;
+      padding: 2px;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease;
+    }
+
+    body.dark-mode .brand-logo {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 1px; line-height: 1.1; color: var(--navy); }
+    .brand-sub { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.8px; color: var(--sage); }
+
+    nav ul { list-style: none; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.89rem; white-space: nowrap; }
+    nav a:hover { color: var(--sage); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--sage); color: #ffffff; }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+    .btn-navy { background: #0f2234; color: #ffffff; }
+    body.dark-mode .btn-navy { background: var(--sage); }
+    .btn-navy:hover { opacity: 0.92; }
+
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text-main); }
+    .btn-outline:hover { border-color: var(--sage); color: var(--sage); background: var(--sage-soft); }
+
+    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.84rem; border-radius: 8px; }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    section { padding: 3.25rem 0; }
+
+    .section-header { text-align: center; max-width: 720px; margin: 0 auto 2.25rem auto; }
+    .badge {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.7rem;
+    }
+    .section-header h2 { font-size: 1.95rem; color: var(--navy); margin-bottom: 0.6rem; }
+    .section-header p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 3.5rem 0 2.25rem 0;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 520px;
+      height: 520px;
+      background: url('assets/sage-emblem.png') center / contain no-repeat;
+      opacity: 0.085;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body.dark-mode .hero::before {
+      opacity: 0.07;
+      filter: brightness(1.5);
+    }
+    .hero > .container { position: relative; z-index: 1; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 2.25rem; align-items: center; }
+    .hero h1 { font-size: 2.6rem; line-height: 1.18; color: var(--navy); margin-bottom: 1rem; }
+    .hero h1 span { color: var(--sage); }
+    .hero p { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.25rem; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; color: var(--text-muted); }
+
+    .dashboard-card, .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    .dash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dash-score-wrap { display: flex; align-items: center; gap: 1.2rem; margin-bottom: 1.3rem; }
+    .score-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: conic-gradient(var(--sage) calc(var(--pct, 0) * 1%), var(--bg-subtle) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-inner {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .dash-bars { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.25rem; }
+    .bar-item-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .progress-track { width: 100%; height: 8px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--sage); width: 0%; border-radius: 999px; transition: width 0.35s ease; }
+    .dash-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--navy); }
+    textarea, input[type="text"], input[type="email"], select {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--sage); }
+    textarea { resize: vertical; min-height: 145px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+
+    .ats-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1rem 0; }
+    .metric-box { background: var(--bg-subtle); padding: 0.8rem; border-radius: 10px; text-align: center; }
+    .metric-box strong { display: block; font-size: 1.2rem; color: var(--navy); }
+    .metric-box span { font-size: 0.78rem; color: var(--text-muted); }
+
+    .chip-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.45rem; }
+    .chip { font-size: 0.8rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 600; }
+    .chip-ok { background: var(--sage-soft); color: var(--sage); }
+    .chip-miss { background: rgba(217, 83, 79, 0.14); color: var(--danger); }
+
+    .feedback-list { margin-top: 0.8rem; padding-left: 1.2rem; font-size: 0.9rem; }
+    .feedback-list li { margin-bottom: 0.35rem; }
+
+    .sim-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .question-box { background: var(--bg-subtle); border-left: 4px solid var(--sage); padding: 1rem 1.2rem; border-radius: 10px; margin-bottom: 1rem; }
+    .question-meta { font-size: 0.76rem; font-weight: 700; color: var(--sage); text-transform: uppercase; margin-bottom: 0.25rem; }
+    .question-text { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+
+    .timer-panel { background: var(--bg-subtle); padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 1rem; }
+    .timer-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; font-size: 0.88rem; font-weight: 600; }
+    .timer-bar-bg { width: 100%; height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .timer-bar-fill { width: 100%; height: 100%; background: var(--sage); transition: width 0.4s linear, background-color 0.3s ease; }
+
+    .star-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 1rem 0; }
+    .star-card { padding: 0.65rem; border-radius: 10px; border: 1px solid var(--border); text-align: center; background: var(--bg-main); transition: all 0.2s ease; }
+    .star-card.active { border-color: var(--sage); background: var(--sage-soft); }
+    .star-letter { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+    .star-label { font-size: 0.75rem; color: var(--text-muted); }
+
+    .ideal-box { margin-top: 1rem; padding: 0.95rem; border-radius: 10px; background: var(--sage-soft); border: 1px solid rgba(74, 124, 89, 0.3); font-size: 0.9rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; align-items: center; margin-bottom: 1.35rem; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .pill { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .pill.active, .pill:hover { background: var(--sage); color: #ffffff; border-color: var(--sage); }
+    .search-box { max-width: 300px; width: 100%; }
+
+    .accordion-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .acc-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .acc-header { width: 100%; background: none; border: none; padding: 1.1rem 1.3rem; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; color: var(--navy); font-weight: 700; font-size: 0.98rem; }
+    .acc-header:hover { background: var(--bg-subtle); }
+    .acc-tag { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 6px; background: var(--sage-soft); color: var(--sage); margin-right: 0.6rem; }
+    .acc-body { display: none; padding: 0 1.3rem 1.2rem 1.3rem; border-top: 1px solid var(--border); font-size: 0.92rem; }
+    .acc-item.open .acc-body { display: block; padding-top: 1rem; }
+    .acc-item.open .acc-icon { transform: rotate(180deg); }
+    .acc-icon { transition: transform 0.2s ease; color: var(--sage); }
+    .acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
+    .acc-sub { background: var(--bg-main); padding: 0.85rem; border-radius: 8px; }
+    .acc-sub h4 { font-size: 0.84rem; color: var(--sage); margin-bottom: 0.35rem; }
+
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.85rem; }
+    .check-item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.68rem 0.85rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-main); cursor: pointer; }
+    .check-item:hover { background: var(--bg-subtle); }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 0.15rem; accent-color: var(--sage); cursor: pointer; }
+    .check-item.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 0.85rem; }
+    .pitch-output { margin-top: 1rem; padding: 1rem; border-radius: 10px; background: var(--bg-subtle); border: 1px dashed var(--sage); font-size: 0.93rem; white-space: pre-line; }
+
+    .social-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .social-box { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-main); }
+    .social-info { display: flex; align-items: center; gap: 0.9rem; flex: 1; min-width: 0; }
+    .social-box .btn { white-space: nowrap; flex-shrink: 0; }
+    .social-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--sage-soft); color: var(--sage); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; flex-shrink: 0; }
+
+    .btn-recording {
+      background: var(--danger) !important;
+      color: #ffffff !important;
+      border-color: var(--danger) !important;
+      animation: pulseRec 1.3s infinite;
+    }
+    @keyframes pulseRec {
+      0% { box-shadow: 0 0 0 0 rgba(217, 83, 79, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(217, 83, 79, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 83, 79, 0); }
+    }
+
+    .history-panel { margin-top: 1.5rem; }
+    .history-list { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.85rem; }
+    .history-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      font-size: 0.88rem;
+    }
+
+    .smart-q-list { display: flex; flex-direction: column; gap: 0.65rem; margin: 1rem 0; }
+    .smart-q-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      font-size: 0.88rem;
+    }
+
+    .about-block { margin-bottom: 1.1rem; }
+    .about-block:last-child { margin-bottom: 0; }
+    .about-block h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.45rem; }
+    .about-block p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.65; }
+
+    .about-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-bottom: 1.1rem; }
+    .pillar-box {
+      padding: 0.95rem;
+      border-radius: 12px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+    }
+    .pillar-box strong { display: block; color: var(--sage); font-size: 0.9rem; margin-bottom: 0.3rem; }
+    .pillar-box p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; }
+
+    footer { background: #0f2234; color: #dce6f0; padding: 2.25rem 1.5rem; margin-top: 2rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem; }
+    .footer-brand { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .footer-logo-wrap {
+      background: #ffffff;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .footer-logo { height: 44px; width: auto; object-fit: contain; display: block; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+    .footer-links a { color: #a9bfd4; text-decoration: none; font-size: 0.9rem; }
+    .footer-links a:hover { color: #ffffff; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #0f2234;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Kullanıcı Giriş Modalı */
+    .auth-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 20, 29, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2200;
+    }
+    .auth-backdrop.open { display: flex; }
+    .auth-modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    .auth-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .auth-close {
+      background: var(--bg-subtle);
+      border: none;
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .auth-tabs { display: flex; gap: 0.45rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .auth-tab {
+      flex: 1;
+      padding: 0.5rem 0.65rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .auth-tab.active { background: var(--sage); color: #ffffff; border-color: var(--sage); }
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; }
+    .auth-field { margin-bottom: 0.75rem; }
+    .auth-field input {
+      width: 100%;
+      padding: 0.68rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .login-log-list { display: flex; flex-direction: column; gap: 0.5rem; max-height: 250px; overflow-y: auto; margin-top: 0.75rem; }
+    .login-log-item {
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Admin Paneli Stilleri */
+    .admin-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 0.9rem; }
+    .admin-stat-box { background: var(--bg-subtle); padding: 0.65rem; border-radius: 10px; text-align: center; }
+    .admin-stat-box strong { display: block; font-size: 1.1rem; color: var(--navy); }
+    .admin-stat-box span { font-size: 0.74rem; color: var(--text-muted); }
+    .admin-user-list { display: flex; flex-direction: column; gap: 0.55rem; max-height: 270px; overflow-y: auto; margin-top: 0.75rem; }
+    .admin-user-card {
+      padding: 0.75rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+    }
+    .role-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      margin-left: 0.35rem;
+    }
+    .role-tag.admin { background: rgba(197, 155, 39, 0.2); color: #9a7410; }
+    body.dark-mode .role-tag.admin { color: #e6c15a; }
+    .role-tag.member { background: var(--sage-soft); color: var(--sage); }
+    .role-tag.blocked { background: rgba(217, 83, 79, 0.16); color: var(--danger); }
+
+    /* Geliştirici Ekip Bölümü */
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .team-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .team-avatar {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 0.65rem auto;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--sage);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .team-card strong { display: block; color: var(--navy); font-size: 0.95rem; }
+    .team-card span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Sağ Alt WhatsApp Sohbet Botu */
+    .wa-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: #25d366;
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2100;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-fab:hover { transform: scale(1.06); box-shadow: 0 10px 28px rgba(37, 211, 102, 0.52); }
+    .wa-badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0f2234;
+      border: 2px solid #ffffff;
+    }
+    .wa-widget {
+      position: fixed;
+      bottom: 92px;
+      right: 22px;
+      width: 345px;
+      max-width: calc(100vw - 28px);
+      height: 460px;
+      max-height: calc(100vh - 120px);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 2100;
+    }
+    .wa-widget.open { display: flex; }
+    .wa-head {
+      background: #075e54;
+      color: #ffffff;
+      padding: 0.75rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .wa-head-info { display: flex; align-items: center; gap: 0.65rem; }
+    .wa-head-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      object-fit: contain;
+    }
+    .wa-head strong { display: block; font-size: 0.92rem; line-height: 1.2; }
+    .wa-head span { font-size: 0.74rem; opacity: 0.9; }
+    .wa-head-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .wa-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0.8rem;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .wa-msg {
+      max-width: 86%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.42;
+      white-space: pre-line;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    .wa-msg.bot { align-self: flex-start; background: var(--bg-card); color: var(--text-main); border-top-left-radius: 3px; }
+    .wa-msg.user { align-self: flex-end; background: #d9fdd3; color: #111b21; border-top-right-radius: 3px; }
+    body.dark-mode .wa-msg.user { background: #144d37; color: #e9edef; }
+    .wa-quick {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 0.45rem 0.6rem;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+    }
+    .wa-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .wa-chip:hover { border-color: #25d366; color: #128c7e; }
+    .wa-form {
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.55rem 0.65rem;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+    }
+    .wa-form input {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
+    .wa-send {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #25d366;
+      color: #ffffff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    @media print {
+      header, .hero-buttons, .toolbar, .filter-bar, #iletisim, footer, .mobile-toggle, #themeToggle, .wa-fab, .wa-widget, .auth-backdrop { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .card, .dashboard-card { box-shadow: none !important; border: 1px solid #cccccc !important; break-inside: avoid; }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .two-col, .acc-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 2.1rem; }
+    }
+
+    @media (max-width: 768px) {
+      .hero::before { width: 320px; height: 320px; opacity: 0.06; }
+      nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-card); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; align-items: flex-start; gap: 0.85rem; }
+      .mobile-toggle { display: inline-block; }
+      .star-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-row, .about-pillars { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .ats-metrics, .team-grid { grid-template-columns: 1fr; }
+      .social-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <img src="assets/sage-emblem.png" alt="Sage Danışmanlık Logosu" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">SAGE</span>
+          <span class="brand-sub">DANIŞMANLIK</span>
+        </div>
+      </a>
+
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#cv-analiz">CV & ATS</a></li>
+          <li><a href="#simulator">Simülatör</a></li>
+          <li><a href="#soru-bankasi">Soru Bankası</a></li>
+          <li><a href="#araclar">Araçlar</a></li>
+          <li><a href="#on-yazi">Ön Yazı</a></li>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="openAuthBtn" class="btn btn-primary btn-sm" type="button" style="white-space: nowrap;">Giriş Yap</button>
+        <button id="openRegisterBtn" class="btn btn-outline btn-sm" type="button" style="white-space: nowrap;">Kayıt Ol</button>
+        <button id="themeToggle" class="btn btn-outline btn-sm" type="button" style="white-space: nowrap;">🌙 Tema</button>
+        <button id="mobileMenuBtn" class="mobile-toggle" type="button" aria-label="Menüyü Aç">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Mülakata Değil, Geleceğine Hazırlan</span>
+          <h1>Kariyer Hedefine <span>Akıllı ve Sistemli</span> Hazırlan</h1>
+          <p>
+            CV'ni ATS ile test et, 90 saniyelik STAR mülakat provası yap ve staja eksiksiz hazırlan.
+          </p>
+          <div class="hero-buttons">
+            <a href="#simulator" class="btn btn-primary">Mülakat Provasına Başla</a>
+            <a href="#cv-analiz" class="btn btn-outline">CV Puanını Ölç</a>
+          </div>
+          <div class="hero-tags">
+            <span>✓ Canlı STAR Analizi</span>
+            <span>✓ ATS Anahtar Kelime Kontrolü</span>
+            <span>✓ PDF Kariyer Raporu</span>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="dash-top">
+            <div>
+              <strong style="color: var(--navy); font-size: 1.05rem;">Canlı Kariyer Hazırlık Karnesi</strong>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Modülleri tamamladıkça puanın otomatik güncellenir</div>
+            </div>
+            <span class="badge" style="margin:0;">Sage AI</span>
+          </div>
+
+          <div class="dash-score-wrap">
+            <div class="score-circle" id="overallCircle" style="--pct: 0;">
+              <div class="score-inner" id="overallScoreText">%0</div>
+            </div>
+            <div>
+              <div id="readinessTitle" style="font-weight: 700; color: var(--navy); font-size: 1.05rem;">Hazırlık Başlangıç Seviyesi</div>
+              <p id="readinessDesc" style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0.25rem;">
+                Modülleri tamamladıkça puanın otomatik artar.
+              </p>
+            </div>
+          </div>
+
+          <div class="dash-bars">
+            <div>
+              <div class="bar-item-head">
+                <span>CV & ATS Uyumluluk Skoru</span>
+                <span id="dashCvVal">0 / 100</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="dashCvBar"></div></div>
+            </div>
+            <div>
+              <div class="bar-item-head">
+                <span>Mülakat Simülasyonu Performansı</span>
+                <span id="dashSimVal">0 / 100</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="dashSimBar"></div></div>
+            </div>
+            <div>
+              <div class="bar-item-head">
+                <span>Mülakat Kontrol Listesi</span>
+                <span id="dashCheckVal">0 / 100</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="dashCheckBar"></div></div>
+            </div>
+          </div>
+
+          <div class="dash-actions">
+            <button id="printReportBtn" class="btn btn-navy btn-sm" type="button">📄 Raporu Yazdır / PDF</button>
+            <button id="resetProgressBtn" class="btn btn-outline btn-sm" type="button">Sıfırla</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv-analiz">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Modül 01 • CV & ATS</span>
+          <h2>Akıllı CV & ATS Analizörü</h2>
+          <p>Özgeçmişini anahtar kelimeler ve eylem fiilleriyle anında puanla.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div style="margin-bottom: 0.85rem;">
+              <label for="cvRoleSelect">Hedef Pozisyon / Sektör Seçimi</label>
+              <select id="cvRoleSelect">
+                <option value="it">Yazılım & Bilişim (Staj / Junior Developer)</option>
+                <option value="general">Genel Kurumsal / İK / İşletme</option>
+                <option value="intern">İlk Staj & Yeni Mezun Başvurusu</option>
+              </select>
+            </div>
+
+            <label for="cvInput">Özgeçmiş (CV) Metnini Yapıştır veya .TXT Yükle</label>
+            <textarea id="cvInput" placeholder="Eğitim bilgilerini, projelerini, teknik becerilerini ve deneyimlerini buraya yapıştır..."></textarea>
+            <input type="file" id="cvFileInput" accept=".txt" style="display: none;" />
+
+            <div style="margin-top: 0.85rem;">
+              <label for="jobDescInput">Hedef Staj / İş İlanı Metni <span style="font-weight:400; color:var(--text-muted);">(Opsiyonel — İlana Özel Eşleştirme)</span></label>
+              <textarea id="jobDescInput" style="min-height: 85px;" placeholder="Başvuracağın staj veya iş ilanının aranan nitelikler kısmını buraya yapıştırırsan CV'nin ilana uyum yüzdesini de hesaplarız..."></textarea>
+            </div>
+
+            <div class="toolbar">
+              <button id="analyzeCvBtn" class="btn btn-primary" type="button">CV'yi Analiz Et</button>
+              <button id="uploadCvBtn" class="btn btn-outline" type="button">📄 .TXT CV Yükle</button>
+              <button id="fillSampleCvBtn" class="btn btn-outline" type="button">Örnek Öğrenci CV'si</button>
+              <button id="fillSampleJobBtn" class="btn btn-outline" type="button">Örnek Staj İlanı</button>
+              <button id="clearCvBtn" class="btn btn-outline" type="button">Temizle</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--navy); margin-bottom: 0.35rem;">ATS Analiz Raporu</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Anahtar kelimeler, eylem fiilleri ve eksik öneriler burada görünür.</p>
+
+            <div class="ats-metrics">
+              <div class="metric-box">
+                <strong id="atsScoreNum">-</strong>
+                <span>ATS Puanı</span>
+              </div>
+              <div class="metric-box">
+                <strong id="atsWordCount">0</strong>
+                <span>Kelime Sayısı</span>
+              </div>
+              <div class="metric-box">
+                <strong id="atsActionCount">0</strong>
+                <span>Eylem Fiili</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <strong style="font-size: 0.88rem; color: var(--navy);">Yakalanan Anahtar Kelimeler:</strong>
+              <div class="chip-list" id="foundKeywords">
+                <span class="chip" style="background: var(--bg-subtle); color: var(--text-muted);">Henüz analiz yapılmadı</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <strong style="font-size: 0.88rem; color: var(--navy);">Eksik Olan Önerilen Kelimeler:</strong>
+              <div class="chip-list" id="missingKeywords">
+                <span class="chip" style="background: var(--bg-subtle); color: var(--text-muted);">-</span>
+              </div>
+            </div>
+
+            <div>
+              <strong style="font-size: 0.88rem; color: var(--navy);">Geliştirme Önerileri:</strong>
+              <ul class="feedback-list" id="atsAdviceList">
+                <li>Sol taraftan "Örnek Öğrenci CV'si Doldur" butonuna tıklayarak sistemi hemen test edebilirsin.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Modül 02 • Canlı Prova</span>
+          <h2>İnteraktif Mülakat Simülatörü</h2>
+          <p>Rastgele soru çek, 90 saniyede yanıtla ve örnek cevapla karşılaştır.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="sim-top">
+              <select id="simCategory" style="max-width: 240px;">
+                <option value="all">Tüm Kategoriler</option>
+                <option value="hr">Genel İK & Davranışsal</option>
+                <option value="tech">Yazılım & Bilişim</option>
+                <option value="intern">Staj & Yeni Mezun</option>
+              </select>
+              <div style="display: flex; gap: 0.5rem;">
+                <button id="randomQuestionBtn" class="btn btn-outline btn-sm" type="button">🎲 Rastgele Soru</button>
+                <button id="nextQuestionBtn" class="btn btn-outline btn-sm" type="button">Sonraki Soru →</button>
+              </div>
+            </div>
+
+            <div class="question-box">
+              <div class="question-meta" id="simQuestionCat">GENEL İK</div>
+              <div class="question-text" id="simQuestionText">Bize kısaca kendinizden ve kariyer hedeflerinizden bahseder misiniz?</div>
+            </div>
+
+            <div class="timer-panel">
+              <div class="timer-head">
+                <span>⏱️ 90 Saniye Gerçek Mülakat Kronometresi: <strong id="timerDisplay">01:30</strong></span>
+                <div style="display: flex; gap: 0.4rem;">
+                  <button id="startTimerBtn" class="btn btn-primary btn-sm" type="button">Başlat</button>
+                  <button id="pauseTimerBtn" class="btn btn-outline btn-sm" type="button">Durdur</button>
+                  <button id="resetTimerBtn" class="btn btn-outline btn-sm" type="button">Sıfırla</button>
+                </div>
+              </div>
+              <div class="timer-bar-bg">
+                <div class="timer-bar-fill" id="timerBar"></div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.4rem;">
+              <label for="simAnswerInput" style="margin-bottom:0;">Mülakat Cevabın</label>
+              <span id="voiceStatus" style="font-size:0.8rem; color:var(--text-muted);"></span>
+            </div>
+            <textarea id="simAnswerInput" placeholder="Cevabını konuşur gibi buraya yaz veya mikrofon ile sesli anlat... (Durum, Görev, Aksiyon ve Sonuç adımlarını belirtmeye çalış)"></textarea>
+
+            <div class="toolbar">
+              <button id="evaluateAnswerBtn" class="btn btn-primary" type="button">Cevabı Gönder & Değerlendir</button>
+              <button id="saveHistoryBtn" class="btn btn-navy" type="button">💾 Cevabı Geçmişe Kaydet</button>
+              <button id="compareAnswerBtn" class="btn btn-outline" type="button">⚖️ Örnek Cevapla Karşılaştır</button>
+              <button id="voiceRecordBtn" class="btn btn-outline" type="button">🎤 Sesli Prova</button>
+              <button id="fillSampleAnswerBtn" class="btn btn-outline" type="button">Örnek Cevabı Doldur</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h3 style="color: var(--navy);">STAR Tekniği & İletişim Karnesi</h3>
+              <span class="badge" id="simScoreBadge" style="margin:0;">Puan: -</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Cevabındaki STAR adımları aşağıda işaretlenir.</p>
+
+            <div class="star-grid">
+              <div class="star-card" id="starS"><div class="star-letter">S</div><div class="star-label">Durum (Situation)</div></div>
+              <div class="star-card" id="starT"><div class="star-letter">T</div><div class="star-label">Görev (Task)</div></div>
+              <div class="star-card" id="starA"><div class="star-letter">A</div><div class="star-label">Aksiyon (Action)</div></div>
+              <div class="star-card" id="starR"><div class="star-letter">R</div><div class="star-label">Sonuç (Result)</div></div>
+            </div>
+
+            <div id="fillerWarningBox" style="font-size: 0.88rem; padding: 0.75rem; border-radius: 8px; background: var(--bg-subtle); margin-bottom: 0.85rem;">
+              <strong>Dolgu Kelime Kontrolü:</strong> "yani, şey, falan, işte" gibi akıcılığı bozan kelimeler taranır.
+            </div>
+
+            <ul class="feedback-list" id="simFeedbackList">
+              <li>Cevabını yazıp <strong>"Cevabı Gönder & Değerlendir"</strong> butonuna tıkladığında detaylı geri bildirim burada görünür.</li>
+            </ul>
+
+            <div class="ideal-box">
+              <strong style="color: var(--sage); display: block; margin-bottom: 0.3rem;">💡 İdeal Cevap Stratejisi:</strong>
+              <p id="simIdealAnswer">Bu soruda kronolojik hayat hikayeni anlatmak yerine; eğitimini, öne çıkan projelerini ve bu pozisyona katacağın değeri 60-90 saniye içinde özetlemelisin.</p>
+            </div>
+
+            <div id="compareBox" style="display:none; margin-top:0.9rem; padding:0.95rem; border-radius:10px; border:1px solid var(--border); background:var(--bg-main); font-size:0.88rem;">
+              <strong style="color:var(--navy); display:block; margin-bottom:0.5rem;">⚖️ Cevabın ile Örnek Cevap Karşılaştırması</strong>
+              <div style="display:grid; grid-template-columns:1fr; gap:0.65rem;">
+                <div style="padding:0.65rem; border-radius:8px; background:var(--bg-subtle);">
+                  <strong style="font-size:0.8rem; color:var(--navy); display:block; margin-bottom:0.2rem;">Senin Cevabın:</strong>
+                  <p id="compareUserText" style="color:var(--text-main);">-</p>
+                </div>
+                <div style="padding:0.65rem; border-radius:8px; background:var(--sage-soft);">
+                  <strong style="font-size:0.8rem; color:var(--sage); display:block; margin-bottom:0.2rem;">Örnek Güçlü STAR Cevabı:</strong>
+                  <p id="compareSampleText" style="color:var(--text-main);">-</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card history-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <h3 style="color: var(--navy); font-size: 1.05rem;">Son Mülakat Provalarım</h3>
+              <p style="font-size: 0.84rem; color: var(--text-muted);">Kayıtlı provaların burada saklanır.</p>
+            </div>
+            <button id="clearSimHistoryBtn" class="btn btn-outline btn-sm" type="button">Geçmişi Temizle</button>
+          </div>
+          <div class="history-list" id="simHistoryList">
+            <div style="font-size:0.88rem; color:var(--text-muted);">Henüz kaydedilmiş bir mülakat provası yok. Yukarıdan bir soru seçip cevabını değerlendirebilirsin.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="soru-bankasi">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Modül 03 • Soru Bankası</span>
+          <h2>Mülakat Soru Bankası</h2>
+          <p>Kategori seç veya ara; kritik ipuçlarını hızlıca gör.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="bankCategoryPills">
+            <button class="pill active" data-cat="all" type="button">Tümü</button>
+            <button class="pill" data-cat="davranissal" type="button">Davranışsal</button>
+            <button class="pill" data-cat="teknik" type="button">Teknik & Bilişim</button>
+            <button class="pill" data-cat="zorlayici" type="button">Zorlayıcı Sorular</button>
+            <button class="pill" data-cat="staj" type="button">Staj & Yeni Mezun</button>
+          </div>
+          <input type="text" id="bankSearchInput" class="search-box" placeholder="Soru veya anahtar kelime ara..." />
+        </div>
+
+        <div class="accordion-list" id="questionBankList"></div>
+      </div>
+    </section>
+
+    <section id="araclar">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Modül 04 • Pratik Araçlar</span>
+          <h2>30 Saniyelik Tanıtım & Kontrol Listesi</h2>
+          <p>Giriş konuşmanı oluştur ve eksiklerini işaretle.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 style="color: var(--navy); margin-bottom: 0.35rem;">30 Saniyelik Tanıtım Oluşturucu</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">Bilgilerini gir, kısa giriş konuşman hazır olsun.</p>
+
+            <div class="form-row">
+              <div>
+                <label for="pitchName">Adın Soyadın</label>
+                <input type="text" id="pitchName" placeholder="Adınız Soyadınız" />
+              </div>
+              <div>
+                <label for="pitchField">Bölüm / Uzmanlık</label>
+                <input type="text" id="pitchField" placeholder="Örn: Bilgisayar Programcılığı" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="pitchSkill">En Güçlü Yetkinliğin</label>
+                <input type="text" id="pitchSkill" placeholder="Örn: Web Geliştirme, C & Algoritmalar" />
+              </div>
+              <div>
+                <label for="pitchTarget">Hedef Pozisyon</label>
+                <input type="text" id="pitchTarget" placeholder="Örn: Yazılım Geliştirme Stajyeri" />
+              </div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <label for="pitchProject">Öne Çıkan Proje veya Başarı</label>
+              <input type="text" id="pitchProject" placeholder="Örn: Kariyer hazırlık web platformu geliştirdim" />
+            </div>
+
+            <div class="toolbar">
+              <button id="generatePitchBtn" class="btn btn-primary" type="button">Tanıtım Metni Oluştur</button>
+              <button id="copyPitchBtn" class="btn btn-outline" type="button">📋 Metni Kopyala</button>
+            </div>
+
+            <div class="pitch-output" id="pitchOutputBox">
+              Bilgilerini doldurup "Tanıtım Metni Oluştur" butonuna bastığında 30 saniyelik profesyonel giriş konuşman burada hazırlanacak.
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <h3 style="color: var(--navy);">Mülakat Öncesi Kontrol Listesi</h3>
+              <span class="badge" id="checklistBadge" style="margin:0;">0 / 8 Tamamlandı</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Görüşme öncesi temel hazırlık adımları.</p>
+            <ul class="checklist" id="prepChecklist"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="on-yazi">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Modül 05 • Başvuru & Kapanış</span>
+          <h2>Ön Yazı & İK'ya Sorulacak Sorular</h2>
+          <p>Resmi ön yazını veya teşekkür mailini tek tıkla üret.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 style="color: var(--navy); margin-bottom: 0.35rem;">Ön Yazı Oluşturucu</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">Staj veya iş başvurusu için hazır metin üret.</p>
+
+            <div class="form-row">
+              <div>
+                <label for="coverName">Adınız Soyadınız</label>
+                <input type="text" id="coverName" placeholder="Adınız Soyadınız" />
+              </div>
+              <div>
+                <label for="coverDept">Üniversite / Bölüm</label>
+                <input type="text" id="coverDept" placeholder="Örn: Bilgisayar Programcılığı" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="coverCompany">Hedef Şirket Adı</label>
+                <input type="text" id="coverCompany" placeholder="Örn: ABC Teknoloji A.Ş." />
+              </div>
+              <div>
+                <label for="coverType">Başvuru Türü</label>
+                <select id="coverType">
+                  <option value="Zorunlu Staj">Zorunlu Yaz / Dönem Stajı</option>
+                  <option value="Gönüllü Staj">Gönüllü / Uzun Dönem Staj</option>
+                  <option value="Junior / Yeni Mezun">Junior / Yeni Mezun Başvurusu</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 0.85rem;">
+              <label for="coverHighlight">Öne Çıkarmak İstediğin Becerin / Projen</label>
+              <input type="text" id="coverHighlight" placeholder="Örn: Web teknolojileri ve algoritma projelerimle ekibe katkı sunmak" />
+            </div>
+
+            <div class="toolbar">
+              <button id="generateCoverBtn" class="btn btn-primary" type="button">Ön Yazı Oluştur</button>
+              <button id="generateThanksBtn" class="btn btn-navy" type="button">✉️ Teşekkür Maili Üret</button>
+              <button id="copyCoverBtn" class="btn btn-outline" type="button">📋 Metni Kopyala</button>
+              <button id="sendCoverMailBtn" class="btn btn-outline" type="button">📤 Mail ile Gönder</button>
+            </div>
+
+            <div class="pitch-output" id="coverOutputBox">
+              Bilgilerini girip "Ön Yazı Oluştur" veya mülakat sonrası için "Teşekkür Maili Üret" butonuna tıkla; kurumsal metnin burada anında hazırlansın.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--navy); margin-bottom: 0.35rem;">İK'ya Sorulacak Sorular</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.9rem;">Görüşme sonunda sorabileceğin hazır sorular.</p>
+
+            <div class="filter-pills" id="smartQuestionTabs">
+              <button class="pill active" data-qtab="staj" type="button">Staj & Gelişim</button>
+              <button class="pill" data-qtab="teknik" type="button">Teknik Ekip</button>
+              <button class="pill" data-qtab="kultur" type="button">İK & Kültür</button>
+            </div>
+
+            <div class="smart-q-list" id="smartQuestionsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hakkimizda">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Biz Kimiz?</span>
+          <h2>Sage Danışmanlık Hakkında</h2>
+          <p>Önlisans öğrencileri için sade, ölçülebilir staj ve iş mülakatı hazırlığı.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="about-block">
+              <h3>🏛️ Amacımız</h3>
+              <p><strong>Sage Danışmanlık</strong>, öğrencilerin mülakat belirsizliğini azaltmak için geliştirilen pratik bir hazırlık platformudur.</p>
+            </div>
+            <div class="about-block">
+              <h3>🎯 Misyon & Vizyon</h3>
+              <p>ATS uyumlu özgeçmiş ve <strong>STAR</strong> tekniğiyle her adayın özgüvenli hazırlanmasını sağlamak.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="about-pillars">
+              <div class="pillar-box">
+                <strong>📊 Canlı Skor</strong>
+                <p>CV, prova ve kontrol listesini tek karnede ölçer.</p>
+              </div>
+              <div class="pillar-box">
+                <strong>🧠 STAR Analizi</strong>
+                <p>Cevabı net ve sonuç odaklı yapılandırır.</p>
+              </div>
+              <div class="pillar-box">
+                <strong>⏱️ 90 Sn Prova</strong>
+                <p>Kronometre ve sesli pratikle stres yönetimi sunar.</p>
+              </div>
+              <div class="pillar-box">
+                <strong>📄 Hazır Metinler</strong>
+                <p>Ön yazı ve teşekkür mailini anında üretir.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">İletişim</span>
+          <h2>Bize Ulaşın</h2>
+          <p>Soruların ve destek taleplerin için kanallarımız aşağıda.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3 style="color: var(--navy); margin-bottom: 1rem;">Resmi İletişim Kanallarımız</h3>
+            <div class="social-cards">
+              <div class="social-box">
+                <div class="social-info">
+                  <div class="social-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong style="color: var(--navy); display: block;">Instagram Hesabımız</strong>
+                    <span style="font-size: 0.86rem; color: var(--text-muted);">@sagedns — Görsel ipuçları ve staj rehberleri</span>
+                  </div>
+                </div>
+                <a href="https://www.instagram.com/sagedns/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Profili Aç ↗</a>
+              </div>
+
+              <div class="social-box">
+                <div class="social-info">
+                  <div class="social-icon">♪</div>
+                  <div>
+                    <strong style="color: var(--navy); display: block;">TikTok Hesabımız</strong>
+                    <span style="font-size: 0.86rem; color: var(--text-muted);">@sagedns — Kısa mülakat tüyoları ve analizler</span>
+                  </div>
+                </div>
+                <a href="https://www.tiktok.com/@sagedns?lang=tr-TR" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Profili Aç ↗</a>
+              </div>
+
+              <div class="social-box">
+                <div class="social-info">
+                  <div class="social-icon">✉</div>
+                  <div>
+                    <strong style="color: var(--navy); display: block;">Kurumsal E-Posta</strong>
+                    <span style="font-size: 0.86rem; color: var(--text-muted);">sagedns27@gmail.com</span>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 0.45rem;">
+                  <button id="copyEmailBtn" class="btn btn-outline btn-sm" type="button">Kopyala</button>
+                  <a href="mailto:sagedns27@gmail.com?subject=Sage%20Danışmanlık%20Mülakat%20Hazırlık%20Desteği" class="btn btn-navy btn-sm">Mail At</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--navy); margin-bottom: 0.85rem;">Hızlı Danışmanlık Talebi Oluştur</h3>
+            <form id="contactForm">
+              <div class="form-row">
+                <div>
+                  <label for="contactName">Adınız Soyadınız</label>
+                  <input type="text" id="contactName" required placeholder="Adınız" />
+                </div>
+                <div>
+                  <label for="contactEmail">E-Posta Adresiniz</label>
+                  <input type="email" id="contactEmail" required placeholder="ornek@mail.com" />
+                </div>
+              </div>
+              <div style="margin-bottom: 0.85rem;">
+                <label for="contactMsg">Hedefiniz veya Sorunuz</label>
+                <textarea id="contactMsg" style="min-height: 95px;" required placeholder="Hangi pozisyon veya mülakat süreci için destek almak istiyorsunuz?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">📤 Talebi Gönder</button>
+            </form>
+            <div id="sentRequestsBox" style="margin-top: 1rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="ekip">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge">Biz Kimiz? • Geliştiriciler</span>
+          <h2>Projeyi Geliştiren Ekip</h2>
+          <p>Sage Danışmanlık platformunu tasarlayan ve geliştiren ekip üyelerimiz.</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">SE</div>
+            <strong>Seydi Enes Türk</strong>
+            <span>Geliştirici Ekip Üyesi</span>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">ME</div>
+            <strong>Miraç Efe Varol</strong>
+            <span>Geliştirici Ekip Üyesi</span>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">YŞ</div>
+            <strong>Yasin Şen</strong>
+            <span>Geliştirici Ekip Üyesi</span>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">AA</div>
+            <strong>Ali Arslan</strong>
+            <span>Geliştirici Ekip Üyesi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="assets/sage-logo-full.png" alt="Sage Danışmanlık" class="footer-logo" />
+        </div>
+        <div>
+          <strong style="font-size: 1.05rem; letter-spacing: 0.6px; display: block;">SAGE DANIŞMANLIK</strong>
+          <p style="font-size: 0.84rem; color: #9fb5ca; margin-top: 0.15rem;">Mülakata Değil, Geleceğine Hazırlan • © 2026</p>
+          <p style="font-size: 0.78rem; color: #7e98b2; margin-top: 0.25rem;">Geliştiren: Seydi Enes Türk • Miraç Efe Varol • Yasin Şen • Ali Arslan</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#cv-analiz">CV Analizi</a>
+        <a href="#simulator">Simülatör</a>
+        <a href="#soru-bankasi">Soru Bankası</a>
+        <a href="#hakkimizda">Hakkımızda</a>
+        <a href="#ekip">Ekip</a>
+        <a href="https://www.instagram.com/sagedns/" target="_blank" rel="noopener noreferrer">Instagram (@sagedns)</a>
+        <a href="https://www.tiktok.com/@sagedns?lang=tr-TR" target="_blank" rel="noopener noreferrer">TikTok (@sagedns)</a>
+        <a href="mailto:sagedns27@gmail.com">sagedns27@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Oturum Açma / Kayıt Ol / Giriş Kayıtları Modalı -->
+  <div id="authModal" class="auth-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal">
+      <div class="auth-head">
+        <h3 id="authModalTitle" style="color: var(--navy); font-size: 1.1rem;">Hesap & Giriş Kayıtları</h3>
+        <button id="closeAuthBtn" class="auth-close" type="button" aria-label="Kapat">×</button>
+      </div>
+
+      <div class="auth-tabs" id="authTabs">
+        <button class="auth-tab active" data-authtab="login" type="button">Giriş Yap</button>
+        <button class="auth-tab" data-authtab="register" type="button">Kayıt Ol</button>
+        <button class="auth-tab" data-authtab="logs" type="button">Giriş Kayıtları</button>
+        <button class="auth-tab" data-authtab="admin" id="adminTabBtn" type="button">👑 Admin Paneli</button>
+      </div>
+
+      <div class="auth-panel active" id="authPanelLogin">
+        <form id="loginForm">
+          <div class="auth-field">
+            <label for="loginEmail">E-Posta</label>
+            <input type="email" id="loginEmail" required placeholder="ornek@mail.com" />
+          </div>
+          <div class="auth-field">
+            <label for="loginPassword">Şifre</label>
+            <input type="password" id="loginPassword" required placeholder="••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Giriş Yap</button>
+        </form>
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.65rem;">Hesabın yoksa "Kayıt Ol" sekmesinden hemen oluşturabilirsin.</p>
+      </div>
+
+      <div class="auth-panel" id="authPanelRegister">
+        <form id="registerForm">
+          <div class="auth-field">
+            <label for="regName">Ad Soyad</label>
+            <input type="text" id="regName" required placeholder="Adınız Soyadınız" />
+          </div>
+          <div class="auth-field">
+            <label for="regEmail">E-Posta</label>
+            <input type="email" id="regEmail" required placeholder="ornek@mail.com" />
+          </div>
+          <div class="auth-field">
+            <label for="regPassword">Şifre</label>
+            <input type="password" id="regPassword" required minlength="4" placeholder="En az 4 karakter" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Kayıt Ol ve Giriş Yap</button>
+        </form>
+      </div>
+
+      <div class="auth-panel" id="authPanelLogs">
+        <div id="activeUserBox" style="padding: 0.7rem 0.85rem; border-radius: 10px; background: var(--sage-soft); font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <span id="activeUserText">Aktif oturum yok.</span>
+          <button id="logoutBtn" class="btn btn-outline btn-sm" type="button" style="display: none;">Çıkış Yap</button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.9rem;">
+          <strong style="font-size: 0.86rem; color: var(--navy);">Sayfaya Giriş Zamanları</strong>
+          <button id="clearLogsBtn" class="btn btn-outline btn-sm" type="button">Temizle</button>
+        </div>
+        <div id="loginLogList" class="login-log-list"></div>
+      </div>
+
+      <div class="auth-panel" id="authPanelAdmin">
+        <div id="adminLockedNotice" style="padding: 1rem; border-radius: 10px; background: var(--bg-subtle); font-size: 0.86rem; color: var(--text-muted); text-align: center;">
+          <strong style="color: var(--navy); display: block; margin-bottom: 0.35rem;">🔒 Yönetici Yetkisi Gerekli</strong>
+          Bu alan yalnızca yöneticilere açıktır. İlk kayıt olan kullanıcı otomatik olarak yönetici olur; mevcut bir yönetici de diğer üyeleri yönetici seçebilir.
+        </div>
+
+        <div id="adminWorkspace" style="display: none;">
+          <div class="admin-stats">
+            <div class="admin-stat-box">
+              <strong id="admTotalUsers">0</strong>
+              <span>Toplam Üye</span>
+            </div>
+            <div class="admin-stat-box">
+              <strong id="admTotalAdmins">0</strong>
+              <span>Yönetici</span>
+            </div>
+            <div class="admin-stat-box">
+              <strong id="admTotalLogs">0</strong>
+              <span>Giriş Hareketi</span>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+            <input type="text" id="admSearchInput" placeholder="Üye adı veya e-posta ara..." style="flex: 1; min-width: 170px; padding: 0.45rem 0.75rem; font-size: 0.84rem;" />
+            <button id="admAddDemoUsersBtn" class="btn btn-outline btn-sm" type="button">➕ Örnek Üye Ekle</button>
+          </div>
+
+          <div id="adminUserList" class="admin-user-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sağ Alt WhatsApp Kariyer Botu -->
+  <div id="waWidget" class="wa-widget" aria-label="Sage WhatsApp Sohbet Botu">
+    <div class="wa-head">
+      <div class="wa-head-info">
+        <img src="assets/sage-emblem.png" alt="Sage Bot" class="wa-head-logo" />
+        <div>
+          <strong>Sage Kariyer Botu</strong>
+          <span>● Çevrimiçi • Otomatik Asistan</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.35rem;">
+        <button id="waClearBtn" class="wa-head-btn" type="button" title="Sohbeti Temizle">↺</button>
+        <button id="waCloseBtn" class="wa-head-btn" type="button" title="Kapat">×</button>
+      </div>
+    </div>
+
+    <div id="waMessages" class="wa-messages"></div>
+
+    <div class="wa-quick">
+      <button class="wa-chip" type="button" data-msg="CV nasıl puanlanır?">CV Puanlama</button>
+      <button class="wa-chip" type="button" data-msg="STAR tekniği nedir?">STAR Nedir?</button>
+      <button class="wa-chip" type="button" data-msg="Giriş nasıl yapılır?">Oturum Açma</button>
+      <button class="wa-chip" type="button" data-msg="Bu siteyi kim geliştirdi?">Ekip</button>
+      <button class="wa-chip" type="button" data-msg="İletişim bilgileri neler?">İletişim</button>
+    </div>
+
+    <form id="waForm" class="wa-form">
+      <input type="text" id="waInput" placeholder="Bir soru yaz..." autocomplete="off" />
+      <button class="wa-send" type="submit" aria-label="Gönder">➤</button>
+    </form>
+  </div>
+
+  <button id="waFab" class="wa-fab" type="button" aria-label="WhatsApp Kariyer Botunu Aç" title="Sage Bot ile Konuş">
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16C3 18.42 3.66 20.69 4.82 22.63L3 29L9.55 27.25C11.43 28.36 13.64 29 16 29C23.18 29 29 23.18 29 16C29 8.82 23.18 3 16 3Z" fill="currentColor"/>
+      <path d="M22.25 19.6C21.95 19.45 20.47 18.72 20.2 18.62C19.93 18.52 19.73 18.47 19.53 18.77C19.33 19.07 18.76 19.74 18.58 19.94C18.41 20.14 18.23 20.16 17.93 20.01C17.63 19.86 16.66 19.54 15.51 18.52C14.61 17.72 14.01 16.73 13.83 16.43C13.66 16.13 13.81 15.97 13.96 15.82C14.1 15.69 14.26 15.47 14.41 15.3C14.56 15.13 14.61 15 14.71 14.8C14.81 14.6 14.76 14.43 14.68 14.28C14.61 14.13 14.01 12.65 13.76 12.05C13.52 11.47 13.27 11.55 13.08 11.54C12.91 11.53 12.71 11.53 12.51 11.53C12.31 11.53 11.98 11.6 11.71 11.9C11.44 12.2 10.67 12.92 10.67 14.39C10.67 15.86 11.74 17.28 11.89 17.48C12.04 17.68 13.99 20.69 16.98 21.98C17.69 22.29 18.25 22.47 18.68 22.61C19.39 22.84 20.04 22.81 20.55 22.73C21.12 22.65 22.31 22.01 22.55 21.32C22.8 20.63 22.8 20.04 22.72 19.91C22.65 19.79 22.45 19.72 22.25 19.6Z" fill="#25D366"/>
+    </svg>
+    <span class="wa-badge" aria-hidden="true"></span>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function initSageApp() {
+      // Yerel file:// ortamında localStorage engellenirse çökmemesi için güvenli hafıza sarmalayıcı
+      const memoryStore = {};
+      const safeStorage = {
+        get(key) {
+          try { return window.localStorage.getItem(key); } catch (e) { return memoryStore[key] || null; }
+        },
+        set(key, val) {
+          memoryStore[key] = String(val);
+          try { window.localStorage.setItem(key, String(val)); } catch (e) {}
+        }
+      };
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      function copyTextSafe(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Kopyalama başarısız oldu, metni manuel seçebilirsin.');
+        }
+        document.body.removeChild(temp);
+      }
+
+      // Tema & Mobil Menü
+      const themeToggle = document.getElementById('themeToggle');
+      if (safeStorage.get('sage_theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        themeToggle.textContent = '☀️ Tema';
+      }
+
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        themeToggle.textContent = isDark ? '☀️ Tema' : '🌙 Tema';
+        safeStorage.set('sage_theme', isDark ? 'dark' : 'light');
+      });
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mainNav = document.getElementById('mainNav');
+      mobileMenuBtn.addEventListener('click', () => mainNav.classList.toggle('open'));
+      mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mainNav.classList.remove('open'));
+      });
+
+      // Genel Hazırlık Skoru
+      let savedChecklist = [];
+      try { savedChecklist = JSON.parse(safeStorage.get('sage_checklist') || '[]'); } catch (e) { savedChecklist = []; }
+
+      const state = {
+        cvScore: Number(safeStorage.get('sage_cv_score')) || 0,
+        simScore: Number(safeStorage.get('sage_sim_score')) || 0,
+        checkedItems: Array.isArray(savedChecklist) ? savedChecklist : [],
+        simHistory: (() => {
+          try {
+            const h = JSON.parse(safeStorage.get('sage_sim_history') || '[]');
+            return Array.isArray(h) ? h : [];
+          } catch (e) { return []; }
+        })()
+      };
+
+      const checklistItemsData = [
+        'Şirketin vizyonunu, ürünlerini ve son projelerini araştırdım.',
+        'CV’mi PDF formatında güncelledim ve yazım hatalarını kontrol ettim.',
+        'GitHub / LinkedIn profillerimi güncel projelerimle düzenledim.',
+        'Kendimi 30-60 saniyede tanıtan giriş konuşmamı hazırladım.',
+        'STAR tekniğine uygun en az 2 proje veya problem çözme hikayesi belirledim.',
+        'Mülakat sonunda İK veya teknik ekibe soracağım 2 akıllı soru hazırladım.',
+        'Online görüşme ise kamera, mikrofon ve internet bağlantımı test ettim.',
+        'Görüşme saatinden 10-15 dakika önce hazır olacak şekilde planlama yaptım.'
+      ];
+
+      function updateDashboard() {
+        const checkPct = Math.round((state.checkedItems.length / checklistItemsData.length) * 100);
+        const overall = Math.round((state.cvScore * 0.35) + (state.simScore * 0.40) + (checkPct * 0.25));
+
+        document.getElementById('overallCircle').style.setProperty('--pct', overall);
+        document.getElementById('overallScoreText').textContent = '%' + overall;
+
+        document.getElementById('dashCvVal').textContent = state.cvScore + ' / 100';
+        document.getElementById('dashCvBar').style.width = state.cvScore + '%';
+
+        document.getElementById('dashSimVal').textContent = state.simScore + ' / 100';
+        document.getElementById('dashSimBar').style.width = state.simScore + '%';
+
+        document.getElementById('dashCheckVal').textContent = checkPct + ' / 100';
+        document.getElementById('dashCheckBar').style.width = checkPct + '%';
+
+        const titleEl = document.getElementById('readinessTitle');
+        const descEl = document.getElementById('readinessDesc');
+
+        if (overall === 0) {
+          titleEl.textContent = 'Hazırlık Başlangıç Seviyesi';
+          descEl.textContent = 'CV analizi yaparak, bir mülakat sorusu çözerek ve kontrol listesini işaretleyerek hazırlık skorunu yükselt.';
+        } else if (overall < 50) {
+          titleEl.textContent = 'Gelişmekte Olan Aday Profili';
+          descEl.textContent = 'Temel adımları attın. Simülatörde STAR tekniğini tamamlayarak puanını hızla yükseltebilirsin.';
+        } else if (overall < 80) {
+          titleEl.textContent = 'Mülakata Hazır Güçlü Aday';
+          descEl.textContent = 'Harika ilerliyorsun! Eksik kalan anahtar kelimeleri ve kontrol listesi maddelerini tamamla.';
+        } else {
+          titleEl.textContent = 'Üst Düzey Mülakat Hazırlığı';
+          descEl.textContent = 'Tebrikler! Teknik, davranışsal ve hazırlık adımlarında yüksek uyum seviyesine ulaştın.';
+        }
+
+        safeStorage.set('sage_cv_score', state.cvScore);
+        safeStorage.set('sage_sim_score', state.simScore);
+        safeStorage.set('sage_checklist', JSON.stringify(state.checkedItems));
+      }
+
+      document.getElementById('printReportBtn').addEventListener('click', () => window.print());
+      // Sıfırla butonu: tüm skorları ve tarayıcı hafızasındaki (localStorage) kullanıcı verilerini temizler
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        state.cvScore = 0;
+        state.simScore = 0;
+        state.checkedItems = [];
+        state.simHistory = [];
+        safeStorage.set('sage_sim_history', '[]');
+        safeStorage.set('sage_cv_text', '');
+        safeStorage.set('sage_sim_answer', '');
+        document.getElementById('cvInput').value = '';
+        document.getElementById('simAnswerInput').value = '';
+        document.getElementById('compareBox').style.display = 'none';
+        renderSimHistory();
+        renderChecklist();
+        updateDashboard();
+        showToast('Tüm hazırlık ilerlemesi sıfırlandı.');
+      });
+
+      // Modül 1: CV & ATS
+      const roleKeywords = {
+        it: ['algoritma', 'html', 'css', 'javascript', 'c', 'git', 'github', 'veri', 'sql', 'proje', 'problem çözme', 'api', 'nesne yönelimli', 'takım'],
+        general: ['iletişim', 'analiz', 'raporlama', 'planlama', 'koordinasyon', 'takım çalışması', 'liderlik', 'müşteri', 'sunum', 'excel', 'zaman yönetimi', 'proje'],
+        intern: ['öğrenmeye açık', 'proje', 'staj', 'takım', 'iletişim', 'sorumluluk', 'araştırma', 'sunum', 'geliştirme', 'hedef', 'motivasyon']
+      };
+      const actionVerbs = ['geliştirdim', 'tasarladım', 'oluşturdum', 'yönettim', 'optimize ettim', 'çözdüm', 'analiz ettim', 'uyguladım', 'planladım', 'artırdım', 'kurdum', 'kodladım'];
+
+      document.getElementById('uploadCvBtn').addEventListener('click', () => {
+        document.getElementById('cvFileInput').click();
+      });
+
+      document.getElementById('cvFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.getElementById('cvInput').value = ev.target.result || '';
+          showToast('CV dosyası yüklendi: ' + file.name);
+        };
+        reader.readAsText(file, 'UTF-8');
+        e.target.value = '';
+      });
+
+      // Girilen CV metni örnek CV ile doldurulunca da localStorage'a kaydedilir (kişisel telefon/ad içermez)
+      document.getElementById('fillSampleCvBtn').addEventListener('click', () => {
+        document.getElementById('cvInput').value =
+`Örnek Önlisans Öğrencisi CV'si
+Bilgisayar Programcılığı (Önlisans)
+E-posta: aday@ornekmail.com | GitHub: github.com/ornek-aday | LinkedIn: linkedin.com/in/ornek-aday
+
+ÖZET
+Algoritma geliştirme, web teknolojileri ve yazılım projeleri üzerine odaklanan, öğrenmeye açık Bilgisayar Programcılığı önlisans öğrencisi. Takım çalışmasına yatkın ve problem çözme odaklı.
+
+PROJELER & DENEYİM
+- Kariyer ve Mülakat Hazırlık Platformu: HTML, CSS ve JavaScript kullanarak etkileşimli mülakat simülatörü ve CV analiz arayüzü geliştirdim. 5 modüllü proje yapısını modüler olarak tasarladım.
+- Üniversite Proje Çalışması: Git ve GitHub üzerinden versiyon kontrolü ile ekip içi koordinasyon kurdum, veri doğrulama algoritmaları kodladım.
+
+TEKNİK BECERİLER
+C Programlama, HTML5, CSS3, JavaScript, Git, GitHub, SQL Temelleri, Problem Çözme, Takım Çalışması.`;
+        safeStorage.set('sage_cv_text', document.getElementById('cvInput').value);
+        showToast('Örnek öğrenci CV metni dolduruldu.');
+      });
+
+      document.getElementById('fillSampleJobBtn').addEventListener('click', () => {
+        document.getElementById('jobDescInput').value =
+`Yazılım Geliştirme Stajyeri Arıyoruz:
+Üniversitelerin Bilgisayar Programcılığı veya ilgili bölümlerinde öğrenim gören, HTML, CSS, JavaScript ve temel SQL bilgisine sahip, Git versiyon kontrolüne aşina, algoritma kurabilen, takım çalışmasına yatkın ve öğrenmeye açık stajyer adayları arıyoruz.`;
+        showToast('Örnek staj ilanı dolduruldu.');
+      });
+
+      // Sayfa yenilendiğinde kullanıcının yazdığı CV ve mülakat cevabı kaybolmasın diye localStorage ile senkronize edilir
+      const cvInputEl = document.getElementById('cvInput');
+      const savedCvText = safeStorage.get('sage_cv_text');
+      if (savedCvText) cvInputEl.value = savedCvText;
+      cvInputEl.addEventListener('input', () => safeStorage.set('sage_cv_text', cvInputEl.value));
+
+      document.getElementById('clearCvBtn').addEventListener('click', () => {
+        cvInputEl.value = '';
+        document.getElementById('jobDescInput').value = '';
+        safeStorage.set('sage_cv_text', '');
+        showToast('CV ve ilan alanları temizlendi.');
+      });
+
+      document.getElementById('analyzeCvBtn').addEventListener('click', () => {
+        const rawText = document.getElementById('cvInput').value.trim();
+        if (rawText.length < 30) {
+          showToast('Lütfen analiz için daha detaylı bir CV metni girin.');
+          return;
+        }
+
+        const text = rawText.toLowerCase();
+        const words = rawText.split(/\s+/).filter(Boolean);
+        const role = document.getElementById('cvRoleSelect').value;
+        const baseList = roleKeywords[role];
+
+        // Opsiyonel iş/staj ilanı metni varsa içinden ek anahtar kelimeler çıkar
+        const jobRaw = document.getElementById('jobDescInput').value.trim().toLowerCase();
+        const stopWords = new Set(['veya', 'ile', 'için', 'olan', 'gibi', 'daha', 'ilgili', 'bölümlerinde', 'öğrenim', 'gören', 'sahip', 'adayları', 'arıyoruz', 'stajyer', 'stajyeri', 'üzerine', 'temel', 'bilgisine', 'yatkın', 'açık']);
+        let jobTerms = [];
+        if (jobRaw.length > 20) {
+          const tokens = jobRaw.replace(/[^a-zçğıöşü0-9\s]/gi, ' ').split(/\s+/).filter(w => w.length >= 3 && !stopWords.has(w));
+          jobTerms = [...new Set(tokens)].slice(0, 12);
+        }
+
+        const targetList = jobTerms.length ? [...new Set([...baseList, ...jobTerms])] : baseList;
+        const found = targetList.filter(kw => text.includes(kw));
+        const missing = targetList.filter(kw => !text.includes(kw));
+        const usedVerbs = actionVerbs.filter(v => text.includes(v));
+
+        const hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/.test(text);
+        const hasPhoneOrLink = /(\d{3}[\s-]?\d{3}|github|linkedin)/.test(text);
+        const hasMetrics = /(%\d+|\d+\s*(proje|kişi|ay|yıl|oran))/.test(text);
+
+        let score = 20;
+        score += Math.min(35, Math.round((found.length / targetList.length) * 45));
+        score += Math.min(20, usedVerbs.length * 5);
+        if (hasEmail) score += 10;
+        if (hasPhoneOrLink) score += 8;
+        if (hasMetrics) score += 7;
+        score = Math.min(100, score);
+
+        document.getElementById('atsScoreNum').textContent = score + '/100';
+        document.getElementById('atsWordCount').textContent = words.length;
+        document.getElementById('atsActionCount').textContent = usedVerbs.length;
+
+        document.getElementById('foundKeywords').innerHTML = found.length
+          ? found.map(k => '<span class="chip chip-ok">' + k + '</span>').join('')
+          : '<span class="chip chip-miss">Sektörel anahtar kelime bulunamadı</span>';
+
+        document.getElementById('missingKeywords').innerHTML = missing.slice(0, 8).length
+          ? missing.slice(0, 8).map(k => '<span class="chip chip-miss">+ ' + k + '</span>').join('')
+          : '<span class="chip chip-ok">Tüm temel anahtar kelimeler mevcut!</span>';
+
+        const advice = [];
+        if (jobTerms.length > 0) {
+          const jobFound = jobTerms.filter(kw => text.includes(kw));
+          const jobMatchPct = Math.round((jobFound.length / jobTerms.length) * 100);
+          advice.push('<strong>İlan Eşleşme Oranı:</strong> Hedeflediğin staj/iş ilanındaki anahtar kavramlarla %' + jobMatchPct + ' uyum yakaladın.');
+        }
+        if (!hasEmail) advice.push('İletişim bölümüne profesyonel bir e-posta adresi mutlaka eklemelisin.');
+        if (!hasPhoneOrLink) advice.push('GitHub, LinkedIn veya telefon bilgisi ekleyerek ulaşılabilirliğini artır.');
+        if (usedVerbs.length < 2) advice.push('"Geliştirdim, tasarladım, optimize ettim" gibi güçlü eylem fiilleri kullan.');
+        if (!hasMetrics) advice.push('Başarılarını sayısallaştır (Örn: "%30 hız artışı", "3 modüllü proje").');
+        if (words.length < 80) advice.push('CV metnin biraz kısa; proje detaylarını ve kullandığın araçları biraz daha aç.');
+        if (advice.length === 0) advice.push('Özgeçmişin ATS sistemleri için oldukça dengeli ve güçlü görünüyor!');
+
+        document.getElementById('atsAdviceList').innerHTML = advice.map(a => '<li>' + a + '</li>').join('');
+
+        state.cvScore = score;
+        updateDashboard();
+        showToast('CV Analizi tamamlandı! ATS Puanın: ' + score + '/100');
+      });
+
+      // Modül 2: İnteraktif Mülakat Simülatörü
+      const simQuestions = [
+        {
+          cat: 'hr',
+          catLabel: 'GENEL İK',
+          question: 'Bize kısaca kendinizden ve kariyer hedeflerinizden bahseder misiniz?',
+          ideal: 'Bu soruda kronolojik hayat hikayeni anlatmak yerine; eğitimini, öne çıkan projelerini ve bu pozisyona katacağın değeri 60-90 saniye içinde özetlemelisin.',
+          sample: 'Bilgisayar Programcılığı son sınıf öğrencisiyim. Okul sürecimde web geliştirme ve algoritma tasarımı üzerine odaklandım. Geçen dönem katıldığım proje yarışmasında, takım lideri olarak arayüz geliştirme görevini üstlendim. HTML, CSS ve JavaScript kullanarak modüler bir kariyer hazırlık platformu geliştirdim ve sunum sürecinde ekip performansımızı %35 artırdık. Hedefim staj sürecinde gerçek ürün geliştirme deneyimi kazanmak.'
+        },
+        {
+          cat: 'hr',
+          catLabel: 'DAVRANIŞSAL',
+          question: 'Ekip içinde fikir ayrılığı yaşadığınız bir durumu nasıl çözdünüz?',
+          ideal: 'Suçlayıcı olmadan, ortak hedefe odaklanarak veriye dayalı çözüm ürettiğin bir anıyı STAR (Durum-Görev-Aksiyon-Sonuç) akışıyla anlat.',
+          sample: 'Üniversitedeki bitirme projemizde ekip arkadaşımla veritabanı yapısı konusunda farklı görüşler yaşadık. Görevim projenin zamanında teslim edilmesini sağlamaktı. İki yaklaşımın performansını ölçmek için küçük bir test hazırladım, birlikte artı ve eksileri listeledik. Sonuçta daha hızlı olan yapıyı seçtik ve projeyi teslim tarihinden 3 gün önce hatasız tamamladık.'
+        },
+        {
+          cat: 'tech',
+          catLabel: 'YAZILIM & BİLİŞİM',
+          question: 'Zorlu bir yazılım hatasıyla (bug) karşılaştığınızda çözüm sürecinizi nasıl yönetirsiniz?',
+          ideal: 'Hata ayıklama disiplinini (log okuma, problemi izole etme, dokümantasyon ve çözüm doğrulama) somut bir proje örneğiyle anlat.',
+          sample: 'Bir web projemizde form verilerinin tarayıcı yenilenince kaybolması sorunuyla karşılaştık. Sorumluluğum veri kalıcılığını sağlamaktı. Önce hatayı izole edip konsol kayıtlarını inceledim, ardından localStorage için güvenli bir sarmalayıcı fonksiyon kodladım ve farklı tarayıcılarda test ettim. Sonuç olarak veri kaybı oranı sıfıra indi ve kullanıcı testlerinden tam puan aldık.'
+        },
+        {
+          cat: 'intern',
+          catLabel: 'STAJ & YENİ MEZUN',
+          question: 'İş deneyiminiz sınırlıyken neden sizi tercih etmeliyiz?',
+          ideal: 'Deneyim eksikliğini öğrenme hızı, okul/kişisel projeler ve yüksek motivasyon ile nasıl kapattığını somut örneklerle göster.',
+          sample: 'Henüz tam zamanlı sektör deneyimim olmasa da üniversite boyunca öğrendiklerimi gerçek projelere dönüştürdüm. Örneğin son projemde kendi başıma araştırma yaparak kullanıcı dostu bir mülakat simülatörü tasarladım ve geliştirdim. Hızlı öğrenme alışkanlığım sayesinde ekibinize kısa sürede uyum sağlayıp somut katkı sunabileceğime inanıyorum.'
+        },
+        {
+          cat: 'tech',
+          catLabel: 'YAZILIM & BİLİŞİM',
+          question: 'Bir projede teslim tarihi çok yaklaştığında kalite ve hız dengesini nasıl kurarsınız?',
+          ideal: 'Önceliklendirme (MVP yaklaşımı), iletişim ve teknik borcu yönetme becerini somut bir örnekle vurgula.',
+          sample: 'Okul projemizin sunumuna 4 gün kala tasarım değişiklikleri gerekti. Görevim tüm ekranların çalışır halde kalmasını sağlamaktı. Özellikleri kritik ve ikincil olarak ikiye ayırdım, önce temel akışları tamamladım ve ekibe düzenli durum güncellemesi verdim. Sonuçta tüm temel modülleri eksiksiz ve hatasız şekilde zamanında sunduk.'
+        },
+        {
+          cat: 'intern',
+          catLabel: 'ÖNLİSANS & STAJ',
+          question: 'Önlisans eğitiminiz boyunca teorik bilgiyi pratiğe nasıl döktünüz?',
+          ideal: 'Derslerde öğrendiğin temel kavramları (örneğin web, algoritma, veritabanı) nasıl çalışan küçük projelere dönüştürdüğünü somutlaştır.',
+          sample: 'Önlisans eğitimimde derslerde öğrendiğim HTML, CSS ve JavaScript konularını sadece sınavla sınırlı bırakmadım. Ders dışı dönemimde 5 modüllü bir mülakat hazırlık web uygulaması tasarladım. Sorumluluğum verilerin tarayıcıda kaybolmamasını sağlamaktı; bu amaçla localStorage yapısını kodladım ve çalışır bir ürün ortaya çıkardım.'
+        },
+        {
+          cat: 'intern',
+          catLabel: 'ÖNLİSANS & STAJ',
+          question: 'Bu staj sürecinden beklentiniz ve ekibimize katacağınız en önemli değer nedir?',
+          ideal: 'Tek taraflı öğrenme isteği yerine; hem öğrenmeye açık olduğunu hem de disiplinli çalışma ve temel teknik becerilerinle ekibin yükünü hafifleteceğini vurgula.',
+          sample: 'Bu stajda gerçek bir ürün yaşam döngüsünü ve ekip içi kod inceleme kültürünü deneyimlemeyi hedefliyorum. Okul dönemimde Git kullanımı ve ön yüz geliştirme üzerine projeler ürettim. Görevim verildiğinde hızlı araştırma yapıp dokümantasyon okuyarak kısa sürede çözüm üretebiliyorum; bu sayede ekibin rutin işlerine somut katkı sunabilirim.'
+        }
+      ];
+
+      let currentSimIdx = 0;
+      let timerSeconds = 90;
+      let timerInterval = null;
+
+      function getFilteredSimQuestions() {
+        const cat = document.getElementById('simCategory').value;
+        return cat === 'all' ? simQuestions : simQuestions.filter(q => q.cat === cat);
+      }
+
+      function renderSimQuestion(q) {
+        document.getElementById('simQuestionCat').textContent = q.catLabel;
+        document.getElementById('simQuestionText').textContent = q.question;
+        document.getElementById('simIdealAnswer').textContent = q.ideal;
+      }
+
+      function updateTimerUI() {
+        const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const secs = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = mins + ':' + secs;
+        const bar = document.getElementById('timerBar');
+        const pct = Math.max(0, (timerSeconds / 90) * 100);
+        bar.style.width = pct + '%';
+        if (timerSeconds <= 15) {
+          bar.style.backgroundColor = 'var(--danger)';
+        } else if (timerSeconds <= 35) {
+          bar.style.backgroundColor = 'var(--warning)';
+        } else {
+          bar.style.backgroundColor = 'var(--sage)';
+        }
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      document.getElementById('startTimerBtn').addEventListener('click', () => {
+        if (timerInterval) return;
+        if (timerSeconds === 0) timerSeconds = 90;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            stopTimer();
+            showToast('Süre doldu! Şimdi cevabını değerlendirebilirsin.');
+          }
+        }, 1000);
+      });
+
+      document.getElementById('pauseTimerBtn').addEventListener('click', () => stopTimer());
+      document.getElementById('resetTimerBtn').addEventListener('click', () => {
+        stopTimer();
+        timerSeconds = 90;
+        updateTimerUI();
+      });
+
+      document.getElementById('simCategory').addEventListener('change', () => {
+        const list = getFilteredSimQuestions();
+        currentSimIdx = 0;
+        renderSimQuestion(list[0]);
+      });
+
+      document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+        const list = getFilteredSimQuestions();
+        currentSimIdx = (currentSimIdx + 1) % list.length;
+        renderSimQuestion(list[currentSimIdx]);
+      });
+
+      document.getElementById('randomQuestionBtn').addEventListener('click', () => {
+        const list = getFilteredSimQuestions();
+        const nextIdx = list.length > 1
+          ? (currentSimIdx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length
+          : 0;
+        currentSimIdx = nextIdx;
+        renderSimQuestion(list[currentSimIdx]);
+      });
+
+      // Simülatör cevap alanını sayfa yenilense bile koru
+      const simAnswerEl = document.getElementById('simAnswerInput');
+      const savedSimAnswer = safeStorage.get('sage_sim_answer');
+      if (savedSimAnswer) simAnswerEl.value = savedSimAnswer;
+      simAnswerEl.addEventListener('input', () => safeStorage.set('sage_sim_answer', simAnswerEl.value));
+
+      // Kullanıcının cevabı ile sorunun örnek STAR cevabını yan yana/alt alta karşılaştıran yardımcı fonksiyon
+      function updateComparePanel(userText) {
+        const list = getFilteredSimQuestions();
+        const q = list[currentSimIdx] || simQuestions[0];
+        document.getElementById('compareUserText').textContent = userText || '(Henüz kendi cevabını yazmadın; sağdaki örnek yanıtı inceleyebilirsin.)';
+        document.getElementById('compareSampleText').textContent = q.sample;
+        document.getElementById('compareBox').style.display = 'block';
+      }
+
+      document.getElementById('compareAnswerBtn').addEventListener('click', () => {
+        updateComparePanel(simAnswerEl.value.trim());
+        showToast('Cevabın örnek güçlü STAR cevabıyla karşılaştırıldı.');
+      });
+
+      document.getElementById('fillSampleAnswerBtn').addEventListener('click', () => {
+        const list = getFilteredSimQuestions();
+        const q = list[currentSimIdx] || simQuestions[0];
+        simAnswerEl.value = q.sample;
+        safeStorage.set('sage_sim_answer', q.sample);
+        showToast('Örnek güçlü STAR cevabı dolduruldu.');
+      });
+
+      // Ortak yardımcı: Cevabı localStorage geçmiş listesine kaydeder
+      function saveToSimHistory(item) {
+        state.simHistory.unshift(item);
+        state.simHistory = state.simHistory.slice(0, 10);
+        safeStorage.set('sage_sim_history', JSON.stringify(state.simHistory));
+        renderSimHistory();
+      }
+
+      // "Cevabı Geçmişe Kaydet" butonu: değerlendirme yapmadan da yazılı cevabı tarayıcı hafızasına ekler
+      document.getElementById('saveHistoryBtn').addEventListener('click', () => {
+        const raw = simAnswerEl.value.trim();
+        if (raw.length < 10) {
+          showToast('Kaydetmek için en az birkaç kelimelik cevap yazmalısın.');
+          return;
+        }
+        const activeQuestion = document.getElementById('simQuestionText').textContent;
+        const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        saveToSimHistory({
+          time: nowStr,
+          question: activeQuestion,
+          answer: raw,
+          score: null,
+          star: 'Taslak Kayıt',
+          fillers: 0
+        });
+        showToast('Cevabın tarayıcı geçmişine (localStorage) kaydedildi!');
+      });
+
+      // Kullanıcının yazdığı cevabı STAR kriterleri ve dolgu kelimelere göre puanlar
+      document.getElementById('evaluateAnswerBtn').addEventListener('click', () => {
+        const raw = simAnswerEl.value.trim();
+        if (raw.length < 20) {
+          showToast('Lütfen değerlendirme için biraz daha detaylı bir cevap yaz.');
+          return;
+        }
+
+        const text = raw.toLowerCase();
+        const words = raw.split(/\s+/).filter(Boolean);
+
+        const hasS = /(proje|dönem|şirket|üniversite|ekip|durum|geçen|süreç|öğrenci)/.test(text);
+        const hasT = /(görev|sorumluluk|hedef|amac|amaç|rolüm|üstlendim|bekleniyordu)/.test(text);
+        const hasA = /(geliştirdim|tasarladım|çözdüm|hazırladım|kullandım|inceledim|yaptım|kurdum|kodladım|iletişim)/.test(text);
+        const hasR = /(sonuç|arttı|azal|başar|tamamladık|iyileş|%|puan|kazan|sıfır)/.test(text);
+
+        document.getElementById('starS').classList.toggle('active', hasS);
+        document.getElementById('starT').classList.toggle('active', hasT);
+        document.getElementById('starA').classList.toggle('active', hasA);
+        document.getElementById('starR').classList.toggle('active', hasR);
+
+        const fillerWords = ['yani', 'şey', 'falan', 'filan', 'işte', 'hani', 'aslında', 'eee', 'ııı'];
+        const foundFillers = fillerWords.filter(f => new RegExp('(^|\\s)' + f + '(\\s|[.,!?]|$)', 'i').test(text));
+
+        let score = 20;
+        if (hasS) score += 16;
+        if (hasT) score += 16;
+        if (hasA) score += 18;
+        if (hasR) score += 18;
+        if (words.length >= 35) score += 12;
+        else if (words.length >= 20) score += 6;
+        score -= Math.min(18, foundFillers.length * 6);
+        score = Math.max(0, Math.min(100, score));
+
+        document.getElementById('simScoreBadge').textContent = 'Puan: ' + score + '/100';
+
+        const fillerBox = document.getElementById('fillerWarningBox');
+        if (foundFillers.length > 0) {
+          fillerBox.innerHTML = '<strong>⚠️ Dolgu Kelime Tespit Edildi:</strong> ' + foundFillers.map(f => '"' + f + '"').join(', ') + '. Bu kelimeleri azaltmak akıcılığını artırır.';
+        } else {
+          fillerBox.innerHTML = '<strong>✓ Temiz İletişim:</strong> Cevabında akıcılığı bozan dolgu kelime tespit edilmedi.';
+        }
+
+        const fb = [];
+        if (!hasS) fb.push('<strong>Durum (S):</strong> Olayın hangi proje veya ortamda geçtiğini kısaca netleştir.');
+        if (!hasT) fb.push('<strong>Görev (T):</strong> Bu süreçte senin kişisel rolün ve sorumluluğun neydi?');
+        if (!hasA) fb.push('<strong>Aksiyon (A):</strong> Somut olarak hangi adımları attığını güçlü fiillerle anlat.');
+        if (!hasR) fb.push('<strong>Sonuç (R):</strong> Çabanın sonunda ne elde edildiğini sayısal veya somut bir çıktıyla bitir.');
+        if (words.length < 35) fb.push('Cevabın biraz kısa kaldı; 45-80 kelimelik bir akış 60-90 saniyelik mülakat temposu için idealdir.');
+        if (fb.length === 0) fb.push('Harika yapılandırılmış bir STAR cevabı! Net, akıcı ve sonuç odaklı.');
+
+        document.getElementById('simFeedbackList').innerHTML = fb.map(item => '<li>' + item + '</li>').join('');
+
+        const activeQuestion = document.getElementById('simQuestionText').textContent;
+        const starHits = [hasS, hasT, hasA, hasR].filter(Boolean).length;
+        const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        saveToSimHistory({
+          time: nowStr,
+          question: activeQuestion,
+          answer: raw,
+          score: score,
+          star: starHits + '/4 STAR',
+          fillers: foundFillers.length
+        });
+
+        state.simScore = score;
+        updateComparePanel(raw);
+        updateDashboard();
+        showToast('Mülakat cevabın değerlendirildi! Puanın: ' + score + '/100');
+      });
+
+      // Kaydedilen mülakat cevaplarını listeler ve her öğe için "Yükle" / "Sil" butonu üretir
+      function renderSimHistory() {
+        const box = document.getElementById('simHistoryList');
+        box.innerHTML = '';
+        if (!state.simHistory.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:0.88rem; color:var(--text-muted);';
+          empty.textContent = 'Henüz kaydedilmiş bir mülakat provası yok. Yukarıdan bir soru seçip cevabını kaydedebilir veya değerlendirebilirsin.';
+          box.appendChild(empty);
+          return;
+        }
+
+        state.simHistory.forEach((h, idx) => {
+          const row = document.createElement('div');
+          row.className = 'history-item';
+
+          const info = document.createElement('div');
+          info.style.cssText = 'flex:1; min-width:220px;';
+
+          const qTitle = document.createElement('strong');
+          qTitle.style.cssText = 'color:var(--navy); display:block;';
+          qTitle.textContent = h.question;
+
+          const meta = document.createElement('span');
+          meta.style.cssText = 'font-size:0.78rem; color:var(--text-muted); display:block;';
+          meta.textContent = h.score !== null && h.score !== undefined
+            ? `Saat: ${h.time} • ${h.star} • Dolgu Kelime: ${h.fillers}`
+            : `Saat: ${h.time} • ${h.star}`;
+
+          info.appendChild(qTitle);
+          info.appendChild(meta);
+
+          if (h.answer) {
+            const ansPreview = document.createElement('p');
+            ansPreview.style.cssText = 'font-size:0.82rem; color:var(--text-main); margin-top:0.35rem;';
+            ansPreview.textContent = h.answer.length > 140 ? h.answer.slice(0, 140) + '...' : h.answer;
+            info.appendChild(ansPreview);
+          }
+
+          const actions = document.createElement('div');
+          actions.style.cssText = 'display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;';
+
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.style.margin = '0';
+          badge.textContent = (h.score !== null && h.score !== undefined) ? `${h.score} / 100` : 'Kayıtlı';
+          actions.appendChild(badge);
+
+          if (h.answer) {
+            const loadBtn = document.createElement('button');
+            loadBtn.type = 'button';
+            loadBtn.className = 'btn btn-outline btn-sm';
+            loadBtn.textContent = 'Yükle';
+            loadBtn.addEventListener('click', () => {
+              simAnswerEl.value = h.answer;
+              safeStorage.set('sage_sim_answer', h.answer);
+              showToast('Kayıtlı cevabın metin kutusuna geri yüklendi.');
+            });
+            actions.appendChild(loadBtn);
+          }
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-outline btn-sm';
+          delBtn.textContent = '🗑️ Sil';
+          delBtn.addEventListener('click', () => {
+            state.simHistory.splice(idx, 1);
+            safeStorage.set('sage_sim_history', JSON.stringify(state.simHistory));
+            renderSimHistory();
+            showToast('Kayıt geçmişten silindi.');
+          });
+          actions.appendChild(delBtn);
+
+          row.appendChild(info);
+          row.appendChild(actions);
+          box.appendChild(row);
+        });
+      }
+
+      document.getElementById('clearSimHistoryBtn').addEventListener('click', () => {
+        state.simHistory = [];
+        safeStorage.set('sage_sim_history', '[]');
+        renderSimHistory();
+        showToast('Mülakat prova geçmişi temizlendi.');
+      });
+
+      // Sesli Mülakat Provası (Web Speech API - tr-TR)
+      const voiceBtn = document.getElementById('voiceRecordBtn');
+      const voiceStatus = document.getElementById('voiceStatus');
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let isRecording = false;
+      let savedBeforeSpeech = '';
+
+      if (SpeechRec) {
+        recognition = new SpeechRec();
+        recognition.lang = 'tr-TR';
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onresult = (event) => {
+          let transcript = '';
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript + ' ';
+          }
+          const prefix = savedBeforeSpeech ? savedBeforeSpeech.trim() + ' ' : '';
+          document.getElementById('simAnswerInput').value = (prefix + transcript).trim();
+        };
+
+        recognition.onerror = () => {
+          isRecording = false;
+          voiceBtn.classList.remove('btn-recording');
+          voiceBtn.textContent = '🎤 Sesli Prova';
+          voiceStatus.textContent = 'Mikrofon erişimi alınamadı.';
+          showToast('Mikrofon izni verilmedi veya ses algılanamadı.');
+        };
+
+        recognition.onend = () => {
+          if (isRecording) {
+            isRecording = false;
+            voiceBtn.classList.remove('btn-recording');
+            voiceBtn.textContent = '🎤 Sesli Prova';
+            voiceStatus.textContent = 'Ses kaydı tamamlandı.';
+          }
+        };
+      }
+
+      voiceBtn.addEventListener('click', () => {
+        if (!recognition) {
+          showToast('Tarayıcınız sesli konuşma tanımayı desteklemiyor (Chrome veya Edge önerilir).');
+          return;
+        }
+        if (!isRecording) {
+          savedBeforeSpeech = document.getElementById('simAnswerInput').value;
+          isRecording = true;
+          voiceBtn.classList.add('btn-recording');
+          voiceBtn.textContent = '⏹️ Kaydı Durdur';
+          voiceStatus.textContent = '🔴 Dinleniyor... Türkçe konuşabilirsiniz';
+          try { recognition.start(); } catch (e) {}
+        } else {
+          isRecording = false;
+          voiceBtn.classList.remove('btn-recording');
+          voiceBtn.textContent = '🎤 Sesli Prova';
+          voiceStatus.textContent = 'Ses kaydı durduruldu.';
+          recognition.stop();
+        }
+      });
+
+      // Modül 3: Filtrelenebilir Soru Bankası
+      const bankQuestionsData = [
+        {
+          cat: 'davranissal',
+          tag: 'Davranışsal',
+          q: 'En güçlü ve geliştirmeniz gereken yönleriniz nelerdir?',
+          measures: 'Öz farkındalık düzeyini ve eksiklerini gelişim planına dönüştürme becerini ölçer.',
+          how: 'Güçlü yönünü somut örnekle destekle; gelişime açık yönün içinse şu an ne yaptığını anlat.',
+          avoid: '"Çok mükemmeliyetçiyim" gibi klişe cevaplardan ve işle tamamen alakasız zayıflıklardan kaçın.'
+        },
+        {
+          cat: 'teknik',
+          tag: 'Teknik & Bilişim',
+          q: 'Git ve versiyon kontrol sistemlerini projelerinizde nasıl kullanıyorsunuz?',
+          measures: 'Ekip çalışmasına yatkınlığını ve profesyonel yazılım geliştirme alışkanlıklarını test eder.',
+          how: 'Branch açma, anlamlı commit mesajları yazma ve çakışma (conflict) çözme pratiğinden bahset.',
+          avoid: 'Sadece "dosya yedeklemek için kullanıyorum" demek yerine ekip koordinasyonu vurgusu yap.'
+        },
+        {
+          cat: 'zorlayici',
+          tag: 'Zorlayıcı Soru',
+          q: 'Maaş veya staj ücreti beklentiniz nedir?',
+          measures: 'Piyasa bilginin gerçekçiliğini ve iletişimdeki profesyonelliğini ölçer.',
+          how: 'Önceliğinin öğrenme ve katkı sunmak olduğunu belirtip şirket standartlarına açık bir aralık paylaş.',
+          avoid: 'Araştırma yapmadan aşırı yüksek ya da kendini değersizleştiren rakamlar söyleme.'
+        },
+        {
+          cat: 'staj',
+          tag: 'Staj & Yeni Mezun',
+          q: 'Neden bizim şirketimizde staj yapmak / çalışmak istiyorsunuz?',
+          measures: 'Şirketi ne kadar araştırdığını ve motivasyonunun samimiyetini ölçer.',
+          how: 'Şirketin ürünlerini, kullandığı teknolojileri veya kültürünü kendi hedeflerinle ilişkilendir.',
+          avoid: '"Zorunlu stajım var" veya "Her yere başvurdum" izlenimi verecek genel ifadeler kullanma.'
+        },
+        {
+          cat: 'davranissal',
+          tag: 'Davranışsal',
+          q: 'Baskı altında veya yoğun son teslim tarihlerinde nasıl çalışırsınız?',
+          measures: 'Stres yönetimi, planlama ve öncelik belirleme becerini değerlendirir.',
+          how: 'Büyük işi küçük parçalara bölme, zaman bloklama ve ekiple şeffaf iletişim kurma alışkanlığını anlat.',
+          avoid: '"Hiç stres olmam" demek yerine stresi nasıl yönettiğini somut örnekle göster.'
+        },
+        {
+          cat: 'teknik',
+          tag: 'Teknik & Bilişim',
+          q: 'Bilmediğiniz yeni bir teknolojiyi öğrenmeniz gerektiğinde nasıl bir yol izlersiniz?',
+          measures: 'Kendi kendine öğrenme kapasiteni ve problem çözme yaklaşımını ölçer.',
+          how: 'Resmi dokümantasyon okuma, küçük prototip proje yapma ve hata ayıklama adımlarını sırala.',
+          avoid: 'Sadece video izleyip bıraktığını söyleme; uygulama ve proje geliştirme vurgusu yap.'
+        }
+      ];
+
+      let activeBankCat = 'all';
+
+      function renderQuestionBank() {
+        const listEl = document.getElementById('questionBankList');
+        const searchTerm = document.getElementById('bankSearchInput').value.trim().toLowerCase();
+
+        const filtered = bankQuestionsData.filter(item => {
+          const matchCat = activeBankCat === 'all' || item.cat === activeBankCat;
+          const matchSearch = !searchTerm ||
+            item.q.toLowerCase().includes(searchTerm) ||
+            item.measures.toLowerCase().includes(searchTerm) ||
+            item.how.toLowerCase().includes(searchTerm);
+          return matchCat && matchSearch;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted);">Aradığın kriterlere uygun soru bulunamadı.</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((item, idx) => `
+          <div class="acc-item${idx === 0 ? ' open' : ''}">
+            <button class="acc-header" type="button">
+              <span><span class="acc-tag">${item.tag}</span>${item.q}</span>
+              <span class="acc-icon">▼</span>
+            </button>
+            <div class="acc-body">
+              <div class="acc-grid">
+                <div class="acc-sub">
+                  <h4>🎯 Ne Ölçülür?</h4>
+                  <p>${item.measures}</p>
+                </div>
+                <div class="acc-sub">
+                  <h4>✅ Nasıl Yanıtlamalı?</h4>
+                  <p>${item.how}</p>
+                </div>
+                <div class="acc-sub">
+                  <h4>⚠️ Kaçınılması Gerekenler</h4>
+                  <p>${item.avoid}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.acc-header').forEach(btn => {
+          btn.addEventListener('click', () => {
+            btn.parentElement.classList.toggle('open');
+          });
+        });
+      }
+
+      document.getElementById('bankCategoryPills').querySelectorAll('.pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.getElementById('bankCategoryPills').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeBankCat = pill.getAttribute('data-cat');
+          renderQuestionBank();
+        });
+      });
+
+      document.getElementById('bankSearchInput').addEventListener('input', renderQuestionBank);
+
+      // Modül 4: 30 Saniyelik Tanıtım Oluşturucu & Kontrol Listesi
+      document.getElementById('generatePitchBtn').addEventListener('click', () => {
+        const name = document.getElementById('pitchName').value.trim() || 'Aday';
+        const field = document.getElementById('pitchField').value.trim() || 'Bilgisayar Programcılığı';
+        const skill = document.getElementById('pitchSkill').value.trim() || 'web geliştirme ve algoritma tasarımı';
+        const target = document.getElementById('pitchTarget').value.trim() || 'Yazılım Geliştirme Stajyeri';
+        const project = document.getElementById('pitchProject').value.trim() || 'etkileşimli bir kariyer hazırlık platformu geliştirdim';
+
+        const pitch =
+`Merhaba, ben ${name}. ${field} alanında eğitimime devam ediyorum ve özellikle ${skill} konularında kendimi aktif olarak geliştiriyorum.
+
+Yakın dönemde ${project}. Bu süreçte hem teknik problem çözme hem de planlı çalışma becerilerimi pratiğe dökme fırsatı buldum.
+
+Şimdi ise ${target} pozisyonunda ekibinize hızlı uyum sağlayarak öğrenmeye açık yaklaşımımla somut değer katmak istiyorum.`;
+
+        document.getElementById('pitchOutputBox').textContent = pitch;
+        showToast('30 saniyelik tanıtım metnin hazır!');
+      });
+
+      document.getElementById('copyPitchBtn').addEventListener('click', () => {
+        const text = document.getElementById('pitchOutputBox').textContent.trim();
+        copyTextSafe(text, 'Tanıtım metni panoya kopyalandı!');
+      });
+
+      function renderChecklist() {
+        const listEl = document.getElementById('prepChecklist');
+        listEl.innerHTML = '';
+
+        checklistItemsData.forEach((labelText, index) => {
+          const isChecked = state.checkedItems.includes(index);
+          const li = document.createElement('li');
+          const label = document.createElement('label');
+          label.className = 'check-item' + (isChecked ? ' done' : '');
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = isChecked;
+          checkbox.addEventListener('change', () => {
+            if (checkbox.checked) {
+              if (!state.checkedItems.includes(index)) state.checkedItems.push(index);
+              label.classList.add('done');
+            } else {
+              state.checkedItems = state.checkedItems.filter(i => i !== index);
+              label.classList.remove('done');
+            }
+            document.getElementById('checklistBadge').textContent = state.checkedItems.length + ' / ' + checklistItemsData.length + ' Tamamlandı';
+            updateDashboard();
+          });
+
+          const span = document.createElement('span');
+          span.textContent = labelText;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          li.appendChild(label);
+          listEl.appendChild(li);
+        });
+
+        document.getElementById('checklistBadge').textContent = state.checkedItems.length + ' / ' + checklistItemsData.length + ' Tamamlandı';
+      }
+
+      // Modül 5: Staj Başvuru Ön Yazısı & İK'ya Sorulacak Akıllı Sorular
+      document.getElementById('generateCoverBtn').addEventListener('click', () => {
+        const name = document.getElementById('coverName').value.trim() || 'Adınız Soyadınız';
+        const dept = document.getElementById('coverDept').value.trim() || 'Bilgisayar Programcılığı';
+        const company = document.getElementById('coverCompany').value.trim() || 'Değerli İnsan Kaynakları Ekibi';
+        const type = document.getElementById('coverType').value;
+        const highlight = document.getElementById('coverHighlight').value.trim() || 'okul projelerim ve teknik becerilerimle ekibin verimliliğine katkı sunmak';
+
+        const letter =
+`Konu: ${type} Başvurusu - ${name}
+
+Sayın ${company} Yetkilisi,
+
+${dept} öğrencisi olarak, şirketinizin teknoloji ve ürün geliştirme vizyonunu yakından takip ediyorum. ${type} pozisyonunuz için özgeçmişimi değerlendirmenize sunmaktan mutluluk duyarım.
+
+Eğitim sürecimde teorik bilgimi gerçek projelerle desteklemeye önem verdim. Özellikle ${highlight} konusunda pratik deneyim kazandım. Öğrenmeye açık yapım, ekip içi iletişimim ve sorumluluk bilincimle kurumunuza hızlı uyum sağlayacağıma inanıyorum.
+
+Değerli vaktiniz ve değerlendirmeniz için teşekkür eder, olumlu geri dönüşünüzü beklerim.
+
+Saygılarımla,
+${name}`;
+
+        document.getElementById('coverOutputBox').textContent = letter;
+        showToast('Profesyonel ön yazın hazır!');
+      });
+
+      document.getElementById('generateThanksBtn').addEventListener('click', () => {
+        const name = document.getElementById('coverName').value.trim() || 'Adınız Soyadınız';
+        const company = document.getElementById('coverCompany').value.trim() || 'Şirket Yetkilisi';
+        const type = document.getElementById('coverType').value;
+
+        const thanks =
+`Konu: Mülakat Teşekkürü - ${name}
+
+Sayın ${company} Ekibi,
+
+Bugün gerçekleştirmiş olduğumuz ${type} görüşmesi ve ayırdığınız değerli vakit için çok teşekkür ederim.
+
+Ekibinizin çalışma kültürü ve hedefleri hakkında paylaştığınız bilgiler, kurumunuzda yer alma motivasyonumu daha da güçlendirdi. Süreçle ilgili ek bir bilgi veya belgeye ihtiyaç duymanız halinde memnuniyetle paylaşabilirim.
+
+Saygılarımla,
+${name}`;
+
+        document.getElementById('coverOutputBox').textContent = thanks;
+        showToast('Mülakat sonrası teşekkür maili hazır!');
+      });
+
+      document.getElementById('copyCoverBtn').addEventListener('click', () => {
+        const text = document.getElementById('coverOutputBox').textContent.trim();
+        copyTextSafe(text, 'Metin panoya kopyalandı!');
+      });
+
+      document.getElementById('sendCoverMailBtn').addEventListener('click', () => {
+        const text = document.getElementById('coverOutputBox').textContent.trim();
+        if (!text.startsWith('Konu:')) {
+          showToast('Önce "Ön Yazı Oluştur" veya "Teşekkür Maili Üret" butonuna tıklamalısın.');
+          return;
+        }
+        const lines = text.split('\n');
+        const subject = lines[0].replace(/^Konu:\s*/i, '').trim();
+        const body = lines.slice(2).join('\n').trim();
+        window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        showToast('E-posta uygulaman hazırlanmış metinle açılıyor...');
+      });
+
+      const smartQuestionsData = {
+        staj: [
+          'Bu staj/pozisyon sürecinde ilk 1 ayda benden beklenen en önemli çıktı nedir?',
+          'Stajyerlere mentorluk ve düzenli geri bildirim süreci nasıl işliyor?',
+          'Staj dönemini başarıyla tamamlayan adaylar için tam zamanlı devam imkânı bulunuyor mu?'
+        ],
+        teknik: [
+          'Ekibinizde kod inceleme (code review) ve versiyon kontrol süreçlerini nasıl yürütüyorsunuz?',
+          'Şu an üzerinde çalıştığınız projelerde karşılaştığınız en büyük teknik zorluk nedir?',
+          'Yeni başlayan bir ekip üyesinin projeye adaptasyonu için nasıl bir teknik kaynak veya rehber sunuyorsunuz?'
+        ],
+        kultur: [
+          'Bu ekipte çalışmayı en keyifli kılan şey sizce nedir?',
+          'Başarılı bir takım üyesinde teknik bilgi dışında en çok hangi kişisel özelliğe önem veriyorsunuz?',
+          'Görüşme sürecinin bundan sonraki adımları ve tahmini geri dönüş takvimi nasıldır?'
+        ]
+      };
+
+      let activeSmartTab = 'staj';
+
+      function renderSmartQuestions() {
+        const listEl = document.getElementById('smartQuestionsList');
+        const items = smartQuestionsData[activeSmartTab] || [];
+        listEl.innerHTML = items.map(q => `
+          <div class="smart-q-item">
+            <span>${q}</span>
+            <button class="btn btn-outline btn-sm copy-smart-q" type="button" data-q="${q.replace(/"/g, '&quot;')}">Kopyala</button>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.copy-smart-q').forEach(btn => {
+          btn.addEventListener('click', () => {
+            copyTextSafe(btn.getAttribute('data-q'), 'Soru panoya kopyalandı!');
+          });
+        });
+      }
+
+      document.getElementById('smartQuestionTabs').querySelectorAll('.pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.getElementById('smartQuestionTabs').querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeSmartTab = pill.getAttribute('data-qtab');
+          renderSmartQuestions();
+        });
+      });
+
+      // İletişim ve gönderilen danışmanlık taleplerini localStorage'da saklama
+      let sentRequests = [];
+      try {
+        const parsedReq = JSON.parse(safeStorage.get('sage_contact_requests') || '[]');
+        sentRequests = Array.isArray(parsedReq) ? parsedReq : [];
+      } catch (e) { sentRequests = []; }
+
+      function renderSentRequests() {
+        const box = document.getElementById('sentRequestsBox');
+        box.innerHTML = '';
+        if (!sentRequests.length) return;
+
+        const heading = document.createElement('strong');
+        heading.style.cssText = 'font-size:0.85rem; color:var(--sage); display:block; margin-bottom:0.45rem;';
+        heading.textContent = '✓ Gönderilen Taleplerin (' + sentRequests.length + '):';
+        box.appendChild(heading);
+
+        sentRequests.forEach((req, idx) => {
+          const item = document.createElement('div');
+          item.className = 'history-item';
+          item.style.marginBottom = '0.45rem';
+
+          const info = document.createElement('div');
+          info.style.cssText = 'flex:1; min-width:180px;';
+          const title = document.createElement('strong');
+          title.style.cssText = 'color:var(--navy); display:block; font-size:0.86rem;';
+          title.textContent = `${req.name} (${req.time})`;
+          const msgP = document.createElement('span');
+          msgP.style.cssText = 'font-size:0.8rem; color:var(--text-muted); display:block;';
+          msgP.textContent = req.msg.length > 90 ? req.msg.slice(0, 90) + '...' : req.msg;
+          info.appendChild(title);
+          info.appendChild(msgP);
+
+          const btns = document.createElement('div');
+          btns.style.cssText = 'display:flex; gap:0.4rem; flex-wrap:wrap;';
+
+          const mailLink = document.createElement('a');
+          mailLink.className = 'btn btn-navy btn-sm';
+          mailLink.textContent = 'Maille İlet';
+          mailLink.href = 'mailto:sagedns27@gmail.com?subject=' + encodeURIComponent('Danışmanlık Talebi - ' + req.name) + '&body=' + encodeURIComponent(`Gönderen: ${req.name}\nE-posta: ${req.email}\n\nMesaj:\n${req.msg}`);
+          btns.appendChild(mailLink);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn-outline btn-sm';
+          delBtn.textContent = 'Sil';
+          delBtn.addEventListener('click', () => {
+            sentRequests.splice(idx, 1);
+            safeStorage.set('sage_contact_requests', JSON.stringify(sentRequests));
+            renderSentRequests();
+            showToast('Talep kaydı silindi.');
+          });
+          btns.appendChild(delBtn);
+
+          item.appendChild(info);
+          item.appendChild(btns);
+          box.appendChild(item);
+        });
+      }
+
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        copyTextSafe('sagedns27@gmail.com', 'E-posta adresi kopyalandı: sagedns27@gmail.com');
+      });
+
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const msg = document.getElementById('contactMsg').value.trim();
+        const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+        sentRequests.unshift({ name, email, msg, time: nowStr });
+        sentRequests = sentRequests.slice(0, 5);
+        safeStorage.set('sage_contact_requests', JSON.stringify(sentRequests));
+        renderSentRequests();
+
+        showToast('Teşekkürler ' + name + '! Danışmanlık talebin kaydedildi ve gönderime hazır.');
+        e.target.reset();
+      });
+
+      // === OTURUM AÇMA, KAYIT, GİRİŞ KAYITLARI VE ADMİN PANELİ (localStorage) ===
+      const authModal = document.getElementById('authModal');
+      const openAuthBtn = document.getElementById('openAuthBtn');
+      const openRegisterBtn = document.getElementById('openRegisterBtn');
+
+      function readJsonArray(key) {
+        try {
+          const parsed = JSON.parse(safeStorage.get(key) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+      }
+
+      let users = readJsonArray('sage_users');
+      // Eski kayıtlarda rol/durum alanı yoksa ilk üyeyi yönetici olacak şekilde uyumlu hale getir
+      if (users.length > 0) {
+        let changed = false;
+        const hasAdmin = users.some(u => u.role === 'admin');
+        users.forEach((u, idx) => {
+          if (!u.role) {
+            u.role = (!hasAdmin && idx === 0) ? 'admin' : 'member';
+            changed = true;
+          }
+          if (u.active === undefined) {
+            u.active = true;
+            changed = true;
+          }
+        });
+        if (changed) safeStorage.set('sage_users', JSON.stringify(users));
+      }
+
+      let loginLogs = readJsonArray('sage_login_logs');
+      let currentUser = null;
+      try { currentUser = JSON.parse(safeStorage.get('sage_current_user') || 'null'); } catch (e) { currentUser = null; }
+
+      function switchAuthTab(tabName) {
+        document.querySelectorAll('#authTabs .auth-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-authtab') === tabName);
+        });
+        document.getElementById('authPanelLogin').classList.toggle('active', tabName === 'login');
+        document.getElementById('authPanelRegister').classList.toggle('active', tabName === 'register');
+        document.getElementById('authPanelLogs').classList.toggle('active', tabName === 'logs');
+        document.getElementById('authPanelAdmin').classList.toggle('active', tabName === 'admin');
+      }
+
+      function addLoginLog(userObj, actionText) {
+        const now = new Date();
+        const stamp = now.toLocaleDateString('tr-TR') + ' ' + now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        loginLogs.unshift({
+          name: userObj.name,
+          email: userObj.email,
+          action: actionText,
+          time: stamp
+        });
+        loginLogs = loginLogs.slice(0, 25);
+        safeStorage.set('sage_login_logs', JSON.stringify(loginLogs));
+        renderAuthUI();
+      }
+
+      function renderAdminPanel() {
+        const lockedEl = document.getElementById('adminLockedNotice');
+        const workEl = document.getElementById('adminWorkspace');
+        const isAdmin = currentUser && currentUser.role === 'admin';
+
+        lockedEl.style.display = isAdmin ? 'none' : 'block';
+        workEl.style.display = isAdmin ? 'block' : 'none';
+        if (!isAdmin) return;
+
+        const adminCount = users.filter(u => u.role === 'admin').length;
+        document.getElementById('admTotalUsers').textContent = users.length;
+        document.getElementById('admTotalAdmins').textContent = adminCount;
+        document.getElementById('admTotalLogs').textContent = loginLogs.length;
+
+        const search = document.getElementById('admSearchInput').value.trim().toLowerCase();
+        const listEl = document.getElementById('adminUserList');
+        listEl.innerHTML = '';
+
+        const filtered = users.filter(u =>
+          !search || u.name.toLowerCase().includes(search) || u.email.toLowerCase().includes(search)
+        );
+
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:0.83rem; color:var(--text-muted); text-align:center; padding:0.75rem 0;';
+          empty.textContent = 'Eşleşen üye bulunamadı.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(user => {
+          const card = document.createElement('div');
+          card.className = 'admin-user-card';
+
+          const info = document.createElement('div');
+          info.style.cssText = 'flex:1; min-width:190px;';
+
+          const nameLine = document.createElement('div');
+          const strong = document.createElement('strong');
+          strong.style.color = 'var(--navy)';
+          strong.textContent = user.name;
+          nameLine.appendChild(strong);
+
+          const roleTag = document.createElement('span');
+          roleTag.className = 'role-tag ' + (user.role === 'admin' ? 'admin' : 'member');
+          roleTag.textContent = user.role === 'admin' ? '👑 Yönetici' : '👤 Üye';
+          nameLine.appendChild(roleTag);
+
+          if (user.active === false) {
+            const blkTag = document.createElement('span');
+            blkTag.className = 'role-tag blocked';
+            blkTag.textContent = 'Askıda';
+            nameLine.appendChild(blkTag);
+          }
+
+          const meta = document.createElement('div');
+          meta.style.cssText = 'font-size:0.76rem; color:var(--text-muted); margin-top:0.15rem;';
+          meta.textContent = user.email + (user.createdAt ? ' • Kayıt: ' + user.createdAt : '');
+
+          info.appendChild(nameLine);
+          info.appendChild(meta);
+
+          const btns = document.createElement('div');
+          btns.style.cssText = 'display:flex; gap:0.35rem; flex-wrap:wrap;';
+
+          const roleBtn = document.createElement('button');
+          roleBtn.type = 'button';
+          roleBtn.className = 'btn btn-outline btn-sm';
+          roleBtn.textContent = user.role === 'admin' ? 'Üye Yap' : '👑 Yönetici Yap';
+          roleBtn.addEventListener('click', () => {
+            if (user.role === 'admin' && adminCount <= 1) {
+              showToast('Sistemde en az 1 yönetici kalmalıdır.');
+              return;
+            }
+            user.role = user.role === 'admin' ? 'member' : 'admin';
+            safeStorage.set('sage_users', JSON.stringify(users));
+            if (currentUser && currentUser.email === user.email) {
+              currentUser.role = user.role;
+              safeStorage.set('sage_current_user', JSON.stringify(currentUser));
+            }
+            addLoginLog(currentUser, user.name + ' → ' + (user.role === 'admin' ? 'Yönetici Yapıldı' : 'Üye Yapıldı'));
+            showToast(user.name + ' rolü güncellendi.');
+          });
+          btns.appendChild(roleBtn);
+
+          const isSelf = currentUser && currentUser.email === user.email;
+          if (!isSelf) {
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'btn btn-outline btn-sm';
+            toggleBtn.textContent = user.active === false ? 'Aktifleştir' : 'Askıya Al';
+            toggleBtn.addEventListener('click', () => {
+              user.active = user.active === false ? true : false;
+              safeStorage.set('sage_users', JSON.stringify(users));
+              addLoginLog(currentUser, user.name + ' → ' + (user.active ? 'Aktifleştirildi' : 'Askıya Alındı'));
+              showToast(user.name + (user.active ? ' hesabı aktifleştirildi.' : ' hesabı askıya alındı.'));
+            });
+            btns.appendChild(toggleBtn);
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn btn-outline btn-sm';
+            delBtn.textContent = '🗑️ Sil';
+            delBtn.addEventListener('click', () => {
+              users = users.filter(u => u.email !== user.email);
+              safeStorage.set('sage_users', JSON.stringify(users));
+              addLoginLog(currentUser, user.name + ' → Üye Silindi');
+              showToast(user.name + ' üyelikten çıkarıldı.');
+            });
+            btns.appendChild(delBtn);
+          }
+
+          card.appendChild(info);
+          card.appendChild(btns);
+          listEl.appendChild(card);
+        });
+      }
+
+      function renderAuthUI() {
+        if (currentUser && currentUser.email) {
+          const synced = users.find(u => u.email === currentUser.email);
+          if (synced) currentUser.role = synced.role;
+        }
+
+        const activeText = document.getElementById('activeUserText');
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (currentUser && currentUser.name) {
+          const isAdm = currentUser.role === 'admin';
+          openAuthBtn.textContent = (isAdm ? '👑 ' : '👤 ') + currentUser.name.split(' ')[0];
+          openRegisterBtn.style.display = 'none';
+          activeText.textContent = 'Aktif oturum: ' + currentUser.name + ' (' + (isAdm ? 'Yönetici' : 'Üye') + ')';
+          logoutBtn.style.display = 'inline-flex';
+        } else {
+          openAuthBtn.textContent = 'Giriş Yap';
+          openRegisterBtn.style.display = 'inline-flex';
+          activeText.textContent = 'Aktif oturum yok.';
+          logoutBtn.style.display = 'none';
+        }
+
+        const listEl = document.getElementById('loginLogList');
+        listEl.innerHTML = '';
+        if (!loginLogs.length) {
+          const empty = document.createElement('div');
+          empty.style.cssText = 'font-size:0.82rem; color:var(--text-muted); padding:0.5rem 0;';
+          empty.textContent = 'Henüz giriş kaydı bulunmuyor.';
+          listEl.appendChild(empty);
+        } else {
+          loginLogs.forEach(log => {
+            const row = document.createElement('div');
+            row.className = 'login-log-item';
+            const left = document.createElement('div');
+            const strong = document.createElement('strong');
+            strong.style.color = 'var(--navy)';
+            strong.textContent = log.name + ' • ' + log.action;
+            const mail = document.createElement('div');
+            mail.style.cssText = 'font-size:0.75rem; color:var(--text-muted);';
+            mail.textContent = log.email;
+            left.appendChild(strong);
+            left.appendChild(mail);
+
+            const right = document.createElement('span');
+            right.className = 'badge';
+            right.style.margin = '0';
+            right.textContent = log.time;
+
+            row.appendChild(left);
+            row.appendChild(right);
+            listEl.appendChild(row);
+          });
+        }
+
+        renderAdminPanel();
+      }
+
+      openAuthBtn.addEventListener('click', () => {
+        authModal.classList.add('open');
+        if (currentUser && currentUser.role === 'admin') {
+          switchAuthTab('admin');
+        } else {
+          switchAuthTab(currentUser ? 'logs' : 'login');
+        }
+      });
+      openRegisterBtn.addEventListener('click', () => {
+        authModal.classList.add('open');
+        switchAuthTab('register');
+      });
+      document.getElementById('closeAuthBtn').addEventListener('click', () => authModal.classList.remove('open'));
+      authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) authModal.classList.remove('open');
+      });
+      document.querySelectorAll('#authTabs .auth-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchAuthTab(btn.getAttribute('data-authtab')));
+      });
+
+      document.getElementById('admSearchInput').addEventListener('input', renderAdminPanel);
+
+      document.getElementById('admAddDemoUsersBtn').addEventListener('click', () => {
+        const samples = [
+          { name: 'Örnek Üye 1', email: 'uye1@ornekmail.com', password: 'demo', role: 'member', active: true, createdAt: new Date().toLocaleDateString('tr-TR') },
+          { name: 'Örnek Üye 2', email: 'uye2@ornekmail.com', password: 'demo', role: 'member', active: true, createdAt: new Date().toLocaleDateString('tr-TR') }
+        ];
+        let added = 0;
+        samples.forEach(s => {
+          if (!users.some(u => u.email === s.email)) {
+            users.push(s);
+            added++;
+          }
+        });
+        safeStorage.set('sage_users', JSON.stringify(users));
+        renderAuthUI();
+        showToast(added > 0 ? added + ' örnek üye eklendi.' : 'Örnek üyeler zaten listede mevcut.');
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim().toLowerCase();
+        const password = document.getElementById('regPassword').value;
+        if (users.some(u => u.email === email)) {
+          showToast('Bu e-posta zaten kayıtlı, Giriş Yap sekmesini kullan.');
+          switchAuthTab('login');
+          return;
+        }
+        const assignedRole = users.some(u => u.role === 'admin') ? 'member' : 'admin';
+        const newUser = {
+          name,
+          email,
+          password,
+          role: assignedRole,
+          active: true,
+          createdAt: new Date().toLocaleDateString('tr-TR')
+        };
+        users.push(newUser);
+        safeStorage.set('sage_users', JSON.stringify(users));
+        currentUser = { name, email, role: assignedRole };
+        safeStorage.set('sage_current_user', JSON.stringify(currentUser));
+        addLoginLog(currentUser, assignedRole === 'admin' ? 'Yönetici Kaydı & Giriş' : 'Üye Kaydı & Giriş');
+        e.target.reset();
+        switchAuthTab(assignedRole === 'admin' ? 'admin' : 'logs');
+        showToast(assignedRole === 'admin'
+          ? 'Hoş geldin ' + name + '! İlk üye olduğun için Yönetici yetkisiyle giriş yaptın.'
+          : 'Hoş geldin ' + name + '! Üye olarak oturumun açıldı.');
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const password = document.getElementById('loginPassword').value;
+        const found = users.find(u => u.email === email && u.password === password);
+        if (!found) {
+          showToast('E-posta veya şifre hatalı. Önce kayıt olabilirsin.');
+          return;
+        }
+        if (found.active === false) {
+          showToast('Bu hesap yönetici tarafından askıya alınmıştır.');
+          return;
+        }
+        currentUser = { name: found.name, email: found.email, role: found.role || 'member' };
+        safeStorage.set('sage_current_user', JSON.stringify(currentUser));
+        addLoginLog(currentUser, currentUser.role === 'admin' ? 'Yönetici Girişi' : 'Üye Girişi');
+        e.target.reset();
+        switchAuthTab(currentUser.role === 'admin' ? 'admin' : 'logs');
+        showToast('Tekrar hoş geldin ' + found.name + '!');
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        if (currentUser) {
+          addLoginLog(currentUser, 'Çıkış Yaptı');
+        }
+        currentUser = null;
+        safeStorage.set('sage_current_user', 'null');
+        renderAuthUI();
+        switchAuthTab('login');
+        showToast('Oturum kapatıldı.');
+      });
+
+      document.getElementById('clearLogsBtn').addEventListener('click', () => {
+        loginLogs = [];
+        safeStorage.set('sage_login_logs', '[]');
+        renderAuthUI();
+        showToast('Giriş kayıtları temizlendi.');
+      });
+
+      // === SAĞ ALT WHATSAPP KARİYER BOTU ===
+      const waFab = document.getElementById('waFab');
+      const waWidget = document.getElementById('waWidget');
+      const waMessages = document.getElementById('waMessages');
+      const waForm = document.getElementById('waForm');
+      const waInput = document.getElementById('waInput');
+
+      function appendWaMsg(text, sender) {
+        const div = document.createElement('div');
+        div.className = 'wa-msg ' + sender;
+        div.textContent = text;
+        waMessages.appendChild(div);
+        waMessages.scrollTop = waMessages.scrollHeight;
+      }
+
+      function getBotReply(rawMsg) {
+        const q = rawMsg.toLowerCase();
+        if (/(merhaba|selam|hey|günaydın|iyi akşam)/.test(q)) {
+          return 'Merhaba! 👋 Ben Sage Kariyer Botu. Sana CV analizi, STAR mülakat provası, ön yazı veya oturum açma konusunda yardımcı olabilirim.';
+        }
+        if (/(cv|ats|özgeçmiş|puan)/.test(q)) {
+          return 'Modül 01 (CV & ATS) bölümüne CV metnini yapıştır veya .TXT yükle. İstersen staj ilanını da ekleyip eşleşme yüzdesini görebilirsin!';
+        }
+        if (/(star|simülatör|mülakat|prova|sesli|kronometre|90)/.test(q)) {
+          return 'STAR = Durum (S), Görev (T), Aksiyon (A), Sonuç (R).\nModül 02’de 90 saniyelik sayaç ve mikrofonla prova yapıp cevabını örnek yanıtla karşılaştırabilirsin.';
+        }
+        if (/(soru bankası|soru)/.test(q)) {
+          return 'Modül 03’te Davranışsal, Teknik, Zorlayıcı ve Staj kategorilerinde filtreleme ve arama yapabilirsin.';
+        }
+        if (/(ön yazı|teşekkür|mail|kapak|başvuru)/.test(q)) {
+          return 'Modül 05’te bilgilerini girerek tek tıkla Staj Ön Yazısı veya Mülakat Teşekkür Maili üretip "Mail ile Gönder" butonuyla yollayabilirsin.';
+        }
+        if (/(admin|yönetici|yetki|üye yönet)/.test(q)) {
+          return '👑 İlk kayıt olan kullanıcı otomatik Yönetici (Admin) olur! Admin Paneli sekmesinden üyeleri arayabilir, yeni yönetici seçebilir, hesapları askıya alabilir veya silebilirsin.';
+        }
+        if (/(giriş|oturum|kayıt|hesap|şifre|log|zaman)/.test(q)) {
+          return 'Sağ üstteki "Giriş Yap" butonundan kayıt olup oturum açabilirsin. "Giriş Kayıtları" sekmesinde hangi kullanıcının ne zaman giriş yaptığı listelenir!';
+        }
+        if (/(ekip|geliştiren|kim yapt|yapan|hazırlayan|biz kimiz)/.test(q)) {
+          return 'Bu projeyi geliştiren ekip:\n• Seydi Enes Türk\n• Miraç Efe Varol\n• Yasin Şen\n• Ali Arslan';
+        }
+        if (/(iletişim|instagram|insta|tiktok|e-posta|eposta|ulaş)/.test(q)) {
+          return 'Bize Instagram (@sagedns), TikTok (@sagedns) veya sagedns27@gmail.com adresinden ulaşabilirsin.';
+        }
+        if (/(kayıt|kaybol|f5|yenile|sil)/.test(q)) {
+          return 'Tüm puanların, cevapların ve giriş kayıtların tarayıcıda (localStorage) saklanır; F5 yapınca kaybolmaz. İstediğin kaydı "Sil" ile silebilirsin.';
+        }
+        if (/(teşekkür|sağol|eyvallah|harika|süper)/.test(q)) {
+          return 'Rica ederim! Staj ve mülakat hazırlığında başarılar dilerim. 😊';
+        }
+        return 'Bunu tam anlayamadım ama şu konularda yardımcı olabilirim:\n• CV & ATS puanlama\n• STAR mülakat simülatörü\n• Ön yazı & teşekkür maili\n• Oturum açma & giriş kayıtları\n• Geliştirici ekip & iletişim';
+      }
+
+      function sendWaQuestion(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        appendWaMsg(clean, 'user');
+        const typing = document.createElement('div');
+        typing.className = 'wa-msg bot';
+        typing.textContent = 'Yazıyor...';
+        waMessages.appendChild(typing);
+        waMessages.scrollTop = waMessages.scrollHeight;
+
+        setTimeout(() => {
+          typing.remove();
+          appendWaMsg(getBotReply(clean), 'bot');
+        }, 420);
+      }
+
+      function resetWaChat() {
+        waMessages.innerHTML = '';
+        appendWaMsg('Merhaba! 👋 Sage Kariyer Botu’na hoş geldin.\nMülakat, CV, ön yazı veya oturum açma hakkında bana soru sorabilirsin.', 'bot');
+      }
+
+      waFab.addEventListener('click', () => {
+        waWidget.classList.toggle('open');
+        if (waWidget.classList.contains('open')) waInput.focus();
+      });
+      document.getElementById('waCloseBtn').addEventListener('click', () => waWidget.classList.remove('open'));
+      document.getElementById('waClearBtn').addEventListener('click', resetWaChat);
+      waForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendWaQuestion(waInput.value);
+        waInput.value = '';
+      });
+      document.querySelectorAll('.wa-chip').forEach(chip => {
+        chip.addEventListener('click', () => sendWaQuestion(chip.getAttribute('data-msg')));
+      });
+
+      // Başlangıç yüklemeleri
+      updateTimerUI();
+      renderSimHistory();
+      renderQuestionBank();
+      renderSmartQuestions();
+      renderChecklist();
+      renderSentRequests();
+      renderAuthUI();
+      resetWaChat();
+      updateDashboard();
+    })();
+  </script>
+</body>
+</html>
