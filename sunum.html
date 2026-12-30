@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sage Danışmanlık | Yatırımcı Sunumu</title>
+  <link rel="icon" type="image/png" href="assets/sage-emblem.png" />
+  <style>
+    :root {
+      --navy: #0f2234;
+      --navy-soft: #1a334d;
+      --sage: #4a7c59;
+      --sage-light: #63a375;
+      --sage-soft: #e6f2ea;
+      --gold: #c59b27;
+      --bg: #0c141d;
+      --card: #ffffff;
+      --subtle: #f2f6f9;
+      --text: #182635;
+      --muted: #5a6b7c;
+      --border: #dce4ec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-x: hidden;
+    }
+
+    /* Üst Kontrol Çubuğu */
+    .topbar {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      color: #e6edf3;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .topbar-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 2px;
+      object-fit: contain;
+    }
+
+    .controls { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .ctrl-btn {
+      background: #182635;
+      color: #e6edf3;
+      border: 1px solid #2c4157;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ctrl-btn:hover { background: var(--sage); border-color: var(--sage); color: #ffffff; }
+    .ctrl-btn.primary { background: var(--sage); border-color: var(--sage); color: #ffffff; }
+    .slide-counter {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.4rem 0.75rem;
+      border-radius: 9px;
+      background: #131f2c;
+      border: 1px solid #26394d;
+    }
+
+    /* Slayt Sahnesi */
+    .stage {
+      width: 100%;
+      max-width: 1180px;
+      aspect-ratio: 16 / 9;
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 2.4rem 3rem;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--card);
+      overflow-y: auto;
+    }
+    .slide.active { display: flex; animation: fadeIn 0.25s ease; }
+
+    /* Filigran Logo */
+    .slide::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 300px;
+      height: 300px;
+      background: url('assets/sage-emblem.png') center / contain no-repeat;
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .slide > * { position: relative; z-index: 1; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 2px solid var(--subtle);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .slide h1 { font-size: 2.45rem; color: var(--navy); line-height: 1.18; }
+    .slide h1 span { color: var(--sage); }
+    .slide h2 { font-size: 1.75rem; color: var(--navy); line-height: 1.22; }
+    .slide-sub { color: var(--muted); font-size: 0.96rem; margin-top: 0.25rem; }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--subtle);
+      padding-top: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    /* İçerik Izgaraları */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; align-items: stretch; flex: 1; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; flex: 1; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.95rem; }
+
+    .box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .box.navy { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .box.navy h3, .box.navy strong { color: #ffffff; }
+    .box.navy p, .box.navy li { color: #cfe0ef; }
+    .box.sage { background: var(--sage-soft); border-color: rgba(74, 124, 89, 0.35); }
+
+    .box h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 0.45rem; }
+    .box p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .box ul { padding-left: 1.15rem; font-size: 0.89rem; color: var(--text); }
+    .box li { margin-bottom: 0.4rem; }
+
+    .big-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--sage);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Görseller (Kartvizit, Logo, Promptlar) */
+    .img-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .img-card:hover { transform: translateY(-2px); border-color: var(--sage); }
+    .img-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .img-card.contain img { object-fit: contain; object-position: center; }
+    .img-cap { font-size: 0.78rem; font-weight: 700; color: var(--navy); }
+    .img-desc { font-size: 0.74rem; color: var(--muted); }
+
+    /* Karşılaştırma Tablosu */
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .comp-table th, .comp-table td {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .comp-table th { background: var(--navy); color: #ffffff; font-weight: 700; }
+    .comp-table tr.highlight { background: var(--sage-soft); font-weight: 700; }
+
+    /* Canlı Demo Slaytı */
+    .demo-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #1c3d5a 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .demo-link {
+      display: inline-block;
+      background: var(--sage);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .demo-link:hover { background: var(--sage-light); }
+
+    /* Konuşma Notları Çekmecesi */
+    .notes-box {
+      width: 100%;
+      max-width: 1180px;
+      margin-top: 0.75rem;
+      background: #131f2c;
+      color: #dce6f0;
+      border: 1px solid #26394d;
+      border-radius: 12px;
+      padding: 0.85rem 1.15rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .notes-box strong { color: #63a375; }
+    .notes-box.hidden { display: none; }
+
+    /* Lightbox (Büyütülmüş Görsel) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 14, 20, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 3000;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      background: #ffffff;
+    }
+
+    /* Slayt Noktaları */
+    .dots { display: flex; gap: 0.35rem; margin-top: 0.65rem; flex-wrap: wrap; justify-content: center; }
+    .dot {
+      width: 28px;
+      height: 8px;
+      border-radius: 999px;
+      background: #243649;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dot.active { background: var(--sage-light); width: 42px; }
+
+    /* Yazdırma / PDF */
+    @media print {
+      @page { size: landscape; margin: 0; }
+      body { background: #ffffff; padding: 0; display: block; }
+      .topbar, .notes-box, .dots, .lightbox { display: none !important; }
+      .stage { max-width: none; aspect-ratio: auto; box-shadow: none; border-radius: 0; }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .stage { aspect-ratio: auto; min-height: 540px; }
+      .slide { position: relative; padding: 1.4rem; }
+      .slide:not(.active) { display: none; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .slide h1 { font-size: 1.75rem; }
+      .slide h2 { font-size: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-brand">
+      <img src="assets/sage-emblem.png" alt="Sage" />
+      <span>Sage Danışmanlık • Yatırımcı Sunumu (10 Slayt)</span>
+    </div>
+    <div class="controls">
+      <button class="ctrl-btn" id="prevBtn" type="button">← Önceki</button>
+      <span class="slide-counter" id="slideCounter">1 / 10</span>
+      <button class="ctrl-btn primary" id="nextBtn" type="button">Sonraki →</button>
+      <button class="ctrl-btn" id="toggleNotesBtn" type="button">🗣️ Konuşma Notu</button>
+      <button class="ctrl-btn" id="fullscreenBtn" type="button">⛶ Tam Ekran</button>
+      <button class="ctrl-btn" id="printPdfBtn" type="button">📄 PDF / Yazdır</button>
+    </div>
+  </div>
+
+  <main class="stage" id="stage">
+
+    <!-- SLAYT 1: KAPAK & MARKA KİMLİĞİ -->
+    <section class="slide active" data-note="Merhaba değerli jüri ve hocalarımız. Biz Sage Danışmanlık ekibi olarak önlisans ve üniversite öğrencilerini staj ile ilk iş mülakatlarına sistemli biçimde hazırlayan dijital platformumuzu sunuyoruz. Sloganımız: Mülakata Değil, Geleceğine Hazırlan.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">Üretken Yapay Zekâ Araçları Final Sunumu • Girişim No: 13</span>
+          <h1>SAGE <span>DANIŞMANLIK</span></h1>
+          <p class="slide-sub">Mülakata Değil, Geleceğine Hazırlan — Staj ve İş Mülakatı Hazırlık Platformu</p>
+        </div>
+        <img src="assets/sage-logo-full.png" alt="Sage Danışmanlık" style="height: 58px; object-fit: contain;" />
+      </div>
+
+      <div class="grid-2">
+        <div class="box navy" style="justify-content: space-between;">
+          <div>
+            <span class="pill" style="background: rgba(99,163,117,0.22); color: #8ad3a0;">Marka Kimliği & Ekip</span>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.65rem;">Kurumsal Renkler & Konsept</h3>
+            <p style="margin-bottom: 0.9rem;">Güven veren <strong>Gece Mavisi (#0F2234)</strong>, odak ve bilgeliği temsil eden <strong>Adaçayı Yeşili (#4A7C59)</strong> ve başarı vurgusu <strong>Altın (#C59B27)</strong>.</p>
+          </div>
+          <div>
+            <strong style="display: block; margin-bottom: 0.35rem; font-size: 0.9rem;">Geliştirici Ekip:</strong>
+            <p style="font-size: 0.88rem;">Seydi Enes Türk • Miraç Efe Varol • Yasin Şen • Ali Arslan</p>
+            <p style="font-size: 0.8rem; margin-top: 0.35rem; opacity: 0.85;">Dörtyol / Hatay • Instagram & TikTok: @sagedns</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap: 0.85rem;">
+          <div class="img-card contain" data-zoom="sunum-gorseller/logo.jpeg">
+            <img src="sunum-gorseller/logo.jpeg" alt="Sage Danışmanlık Logo" />
+            <div class="img-cap">Resmi Logo (Kalkan & Yapraklı S)</div>
+            <div class="img-desc">Büyütmek için tıkla</div>
+          </div>
+          <div class="img-card contain" data-zoom="sunum-gorseller/kartvizit.jpeg">
+            <img src="sunum-gorseller/kartvizit.jpeg" alt="Sage Danışmanlık Kartvizit" />
+            <div class="img-cap">Kurumsal Kartvizit Tasarımı</div>
+            <div class="img-desc">Büyütmek için tıkla</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Yatırımcı Sunumu</span>
+        <span>Slayt 1 / 10 • (Klavye ok tuşlarıyla geçebilirsiniz)</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 2: HANGİ SORUNU ÇÖZÜYORUZ? -->
+    <section class="slide" data-note="Soru 1: Hangi sorunu çözüyorsunuz? Önlisans ve yeni mezun öğrenciler teknik bilgiye sahip olsalar bile staj ve iş görüşmelerinde üç büyük engelle karşılaşıyor: neye çalışacağını bilememe, özgeçmişlerinin ATS filtrelerine takılması ve 90 saniyelik mülakat stresinde dağınık cevaplar vermeleri.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">01 • Problem</span>
+          <h2>Hangi Sorunu Çözüyoruz?</h2>
+          <p class="slide-sub">Önlisans öğrencilerinin staj ve ilk iş görüşmelerindeki en büyük 3 engeli</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <div class="big-num">01</div>
+          <h3>Mülakat Belirsizliği</h3>
+          <p>Öğrenciler "Bana ne soracaklar, nasıl cevaplamalıyım?" sorusuna dağınık kaynaklar yüzünden sistemli yanıt bulamıyor.</p>
+        </div>
+        <div class="box">
+          <div class="big-num">02</div>
+          <h3>ATS Filtresine Takılan CV'ler</h3>
+          <p>Özgeçmişlerde sektörel anahtar kelimeler ve güçlü eylem fiilleri eksik olduğu için başvurular daha insan gözü görmeden eleniyor.</p>
+        </div>
+        <div class="box">
+          <div class="big-num">03</div>
+          <h3>Süre Stresi ve Yapısız Cevaplar</h3>
+          <p>Gerçek görüşme anında heyecan nedeniyle dolgu kelimeler artıyor; Durum-Görev-Aksiyon-Sonuç akışı kurulamıyor.</p>
+        </div>
+      </div>
+
+      <div class="box sage" style="margin-top: 1rem;">
+        <p style="color: var(--navy); font-weight: 600;">💡 Kısacası: Öğrencinin elinde bilgi var ama bunu İK uzmanının beklediği formatta sunacak pratik bir araç yok.</p>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Problem Tanımı</span>
+        <span>Slayt 2 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 3: ÇÖZÜMÜMÜZ NE? -->
+    <section class="slide" data-note="Soru 2: Çözümünüz ne? Sage Danışmanlık, tek bir web uygulaması içinde 5 bütünleşik modül sunar: CV ve ATS puanlama, 90 saniyelik STAR mülakat simülatörü, filtrelenebilir soru bankası, 30 saniyelik tanıtım ile ön yazı üretici, ayrıca kullanıcı girişi, admin paneli ve sağ altta WhatsApp kariyer botu.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">02 • Çözüm</span>
+          <h2>Çözümümüz: Sage Danışmanlık Platformu</h2>
+          <p class="slide-sub">Sunucu gerektirmeyen, tarayıcıda çalışan 5 modüllü akıllı kariyer hazırlık sistemi</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h3>📌 Temel Modüller</h3>
+          <ul>
+            <li><strong>Modül 01 — CV & ATS Analizörü:</strong> .TXT yükleme, staj ilanı eşleştirme ve eylem fiili puanlaması.</li>
+            <li><strong>Modül 02 — Mülakat Simülatörü:</strong> Rastgele soru, 90 sn sayaç, mikrofonla sesli prova ve <em>Örnek Cevapla Karşılaştırma</em>.</li>
+            <li><strong>Modül 03 — Soru Bankası:</strong> Davranışsal, Teknik, Zorlayıcı ve Staj filtreleri.</li>
+            <li><strong>Modül 04 & 05 — Hazır Araçlar:</strong> 30 sn tanıtım, kontrol listesi, staj ön yazısı ve teşekkür maili üretici.</li>
+          </ul>
+        </div>
+        <div class="box navy">
+          <h3>⚡ Etkileşim & Yönetim Katmanı</h3>
+          <ul>
+            <li><strong>Canlı Hazırlık Karnesi:</strong> CV (%35), Simülasyon (%40) ve Kontrol Listesi (%25) ile anlık skor.</li>
+            <li><strong>Kalıcı Hafıza (`localStorage`):</strong> Cevaplar, skorlar ve geçmiş listesi F5 ile kaybolmaz.</li>
+            <li><strong>Oturum & 👑 Admin Paneli:</strong> Kayıt ol, giriş zamanı kayıtları ve yönetici yetki yönetimi.</li>
+            <li><strong>WhatsApp Kariyer Botu:</strong> Sağ altta 7/24 soru yanıtlayan akıllı rehber.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Çözüm Mimarisi</span>
+        <span>Slayt 3 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 4: KİMİN İÇİN & KULLANICIYA NE ÖĞRETİYOR? -->
+    <section class="slide" data-note="Soru 3 ve 4: Kimin için ve kullanıcıya ne öğretiyor? Hedef kitlemiz öncelikle zorunlu veya gönüllü staj arayan önlisans öğrencileri ile yeni mezunlar. Platform, ezber yaptırmak yerine özgeçmiş optimizasyonunu, STAR yöntemiyle hikâye anlatmayı ve görüşme sonunda İK'ya doğru sorular sormayı öğretir.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">03 & 04 • Hedef Kitle ve Eğitsel Değer</span>
+          <h2>Kimin İçin & Kullanıcıya Ne Öğretiyor?</h2>
+          <p class="slide-sub">Teoriden pratiğe geçen önlisans öğrencileri için ölçülebilir yetkinlik kazanımı</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box sage">
+          <h3>🎓 Kimin İçin?</h3>
+          <ul>
+            <li><strong>Önlisans Öğrencileri:</strong> Özellikle Bilgisayar Programcılığı gibi teknik bölümlerde staja hazırlananlar.</li>
+            <li><strong>İlk İş Adayları:</strong> İş deneyimi sınırlı olup projelerini doğru anlatmak isteyen yeni mezunlar.</li>
+            <li><strong>Kariyer Merkezleri:</strong> Öğrencilerine standart bir hazırlık aracı sunmak isteyen yüksekokullar.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>📚 Kullanıcıya Ne Öğretiyor?</h3>
+          <ul>
+            <li><strong>ATS Uyumlu Yazım:</strong> İlandaki anahtar kelimeleri ve sayısal başarıları CV'ye eklemeyi.</li>
+            <li><strong>STAR Tekniği:</strong> Cevabı <em>Durum → Görev → Aksiyon → Sonuç</em> düzeninde kurmayı.</li>
+            <li><strong>Akıcı İletişim:</strong> Dolgu kelimelerden (<em>yani, şey, işte</em>) arınarak 90 saniyede net konuşmayı.</li>
+            <li><strong>Profesyonel Kapanış:</strong> Resmi ön yazı, teşekkür maili ve İK'ya sorulacak stratejik soruları.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Hedef Kitle & Öğrenme Çıktısı</span>
+        <span>Slayt 4 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 5: CANLI GÖSTERİM (SUNUM ORTASI) -->
+    <section class="slide" data-note="Şimdi uygulamamızı canlı olarak gösteriyoruz. GitHub Pages üzerinde yayında olan sitemizden önce Kayıt Ol ve Admin Panelini, ardından CV analizini, sonrasında ise Mülakat Simülatörü'nde rastgele soru çekip cevabı örnek yanıtla karşılaştırmayı ve F5 yapınca verilerin korunduğunu göstereceğiz.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">05 • Canlı Gösterim (Live Demo)</span>
+          <h2>Uygulamamız Şimdi Canlıda!</h2>
+          <p class="slide-sub">HTML, CSS, JavaScript & localStorage — Tamamen tarayıcı tabanlı çalışan sürüm</p>
+        </div>
+      </div>
+
+      <div class="demo-banner">
+        <div>
+          <div style="font-size: 0.82rem; opacity: 0.85; margin-bottom: 0.2rem;">GitHub Pages Canlı Adresimiz:</div>
+          <strong style="font-size: 1.25rem;">https://sagedns.github.io/SageDNS/</strong>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <a href="https://sagedns.github.io/SageDNS/" target="_blank" rel="noopener noreferrer" class="demo-link">🌐 Canlı Siteyi Aç ↗</a>
+          <a href="index.html" target="_blank" class="demo-link" style="background: #c59b27; color: #0f2234;">💻 Yerel Sürümü Aç</a>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="box">
+          <h3>1. Hesap & Admin</h3>
+          <p><strong>Kayıt Ol / Giriş Yap</strong> ile oturum açılır; giriş zamanları kaydedilir, ilk kullanıcı 👑 Admin olur.</p>
+        </div>
+        <div class="box">
+          <h3>2. CV & ATS Testi</h3>
+          <p>Örnek önlisans CV'si ve staj ilanı eşleştirilerek anında puan ve eksik kelime raporu alınır.</p>
+        </div>
+        <div class="box">
+          <h3>3. STAR & Karşılaştırma</h3>
+          <p>Rastgele soru çekilir, 90 sn sayaçla cevap yazılır ve <strong>Örnek Cevapla Karşılaştır</strong> çalıştırılır.</p>
+        </div>
+        <div class="box">
+          <h3>4. F5 & WhatsApp Botu</h3>
+          <p>Sayfa yenilenince veriler kaybolmaz; sağ alttaki WhatsApp botu soruları anında yanıtlar.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Canlı Uygulama Gösterimi</span>
+        <span>Slayt 5 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 6: RAKİPLER VE FARKIMIZ -->
+    <section class="slide" data-note="Soru 5: Rakipleriniz kim ve sizden farkınız ne? Statik bloglar pratik yaptırmaz, birebir koçluklar pahalıdır, yabancı platformlar ise Türkçe ve önlisans odaklı değildir. Biz ise tek sayfada hem CV hem STAR simülasyonu hem de örnek cevap karşılaştırmasını ücretsiz ve kişiye özel hafızayla sunuyoruz.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">06 • Rekabet Analizi</span>
+          <h2>Rakiplerimiz Kim ve Farkımız Ne?</h2>
+          <p class="slide-sub">Mevcut çözümlerle Sage Danışmanlık arasındaki temel üstünlükler</p>
+        </div>
+      </div>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Çözüm / Rakip</th>
+            <th>Türkçe & Önlisans Odaklı</th>
+            <th>Canlı STAR & Örnek Karşılaştırma</th>
+            <th>ATS + İlan Eşleştirme</th>
+            <th>Maliyet & Erişim</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Klasik Kariyer Blogları / Videolar</strong></td>
+            <td>Kısmen</td>
+            <td>Yok (Sadece okuma)</td>
+            <td>Yok</td>
+            <td>Ücretsiz ama pasif</td>
+          </tr>
+          <tr>
+            <td><strong>Birebir Özel Mülakat Koçluğu</strong></td>
+            <td>Var</td>
+            <td>Manuel / Randevulu</td>
+            <td>Manuel</td>
+            <td>Yüksek ücretli</td>
+          </tr>
+          <tr>
+            <td><strong>Yabancı Mülakat Platformları</strong></td>
+            <td>Yok (İngilizce ağırlıklı)</td>
+            <td>Kısıtlı</td>
+            <td>Ücretli paketlerde</td>
+            <td>Döviz bazlı abonelik</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>🏆 Sage Danışmanlık</strong></td>
+            <td>✅ %100 Türkçe & Önlisans</td>
+            <td>✅ Anlık Puan + Karşılaştırma + Ses</td>
+            <td>✅ Ücretsiz & Anlık</td>
+            <td>✅ Hızlı, Ücretsiz, Kayıtlı</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Rekabet Üstünlüğü</span>
+        <span>Slayt 6 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 7: GELİR MODELİ -->
+    <section class="slide" data-note="Soru 6: Para nasıl kazanacaksınız? Öğrenci dostu Freemium modelimizle temel araçları ücretsiz sunup kitle kazanıyoruz. Gelirimizi ise birebir CV ve mülakat koçluğu paketlerinden, Meslek Yüksekokulları ve kariyer merkezlerine B2B kurumsal lisanslamadan ve stajyer arayan şirketlerin sponsorlu ilanlarından elde edeceğiz.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">07 • İş Modeli</span>
+          <h2>Para Nasıl Kazanacağız?</h2>
+          <p class="slide-sub">Öğrenciye ücretsiz erişim sunan sürdürülebilir Freemium & B2B gelir modeli</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <div class="big-num">1. Freemium</div>
+          <h3>Bireysel Premium</h3>
+          <p>Temel CV & simülatör ücretsiz. Birebir uzman CV revizyonu, özel sektör paketleri ve detaylı mülakat koçluğu ücretli.</p>
+        </div>
+        <div class="box sage">
+          <div class="big-num">2. B2B Lisans</div>
+          <h3>Üniversite & MYO Paketleri</h3>
+          <p>Meslek Yüksekokulları ve üniversite kariyer merkezlerine dönemlik toplu öğrenci hazırlık ve raporlama lisansı.</p>
+        </div>
+        <div class="box navy">
+          <div class="big-num" style="color: #8ad3a0;">3. Kurumsal</div>
+          <h3>Stajyer Eşleştirme</h3>
+          <p>Hazırlık karnesinde yüksek puan almış adayları, stajyer arayan teknoloji ve kurumsal firmalarla buluşturan sponsorlu alanlar.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Gelir Modeli</span>
+        <span>Slayt 7 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 8: YAPAY ZEKÂ KULLANIMI — İLK İSTEMLER & MARKA -->
+    <section class="slide" data-note="Soru 7: Yapay zekâyı nasıl kullandınız? İlk aşamada Giriş Kartı ve marka kimliği için yapay zekâdan slogan, renk paleti ve logo konsepti aldık. Ardından tek dosya HTML, CSS ve JavaScript yapısını adım adım ürettirip sosyal medya ve e-posta bağlantılarımızı entegre ettik.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">08 • Yapay Zekâ Sürecimiz (1/2)</span>
+          <h2>Yapay Zekâyı Nasıl Kullandık? — İstem Günlüğü</h2>
+          <p class="slide-sub">Fikirden markaya ve çalışan web uygulamasına giden gerçek istem adımlarımız</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="img-card" data-zoom="sunum-gorseller/prompt1.png">
+          <img src="sunum-gorseller/prompt1.png" alt="İlk İstem - Giriş Kartı ve Marka Kimliği" />
+          <div class="img-cap">1. İstem: Giriş Kartı & Marka Kimliği</div>
+          <div class="img-desc">Slogan, renk paleti ve kalkan+yaprak S logosu fikri üretildi. (Büyütmek için tıkla)</div>
+        </div>
+        <div class="img-card" data-zoom="sunum-gorseller/prompt2.png">
+          <img src="sunum-gorseller/prompt2.png" alt="İkinci İstem - Proje Başlangıcı" />
+          <div class="img-cap">2. İstem: Web Projesi Başlangıcı</div>
+          <div class="img-desc">1. hafta sonrası iş ve mülakat hazırlık web sitesi planlandı. (Büyütmek için tıkla)</div>
+        </div>
+        <div class="img-card" data-zoom="sunum-gorseller/prompt3.png">
+          <img src="sunum-gorseller/prompt3.png" alt="Üçüncü İstem - Kurumsal Entegrasyon" />
+          <div class="img-cap">3. İstem: Kurumsal Kanallar & Arayüz</div>
+          <div class="img-desc">Sage Danışmanlık adı, TikTok (@sagedns) ve e-posta eklendi. (Büyütmek için tıkla)</div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • İstem Kanıtları</span>
+        <span>Slayt 8 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 9: YAPAY ZEKÂYI SORGULAMA VE HATA DÜZELTME -->
+    <section class="slide" data-note="Yapay zekâ her zaman tek seferde doğru sonuç vermedi; çıktıları bizzat sorguladık. Erişim engeli hatalarını çözdük, açık GitHub deposu kuralına göre kişisel isimleri temizledik, örnek cevabın kullanıcı cevabını silmemesi için karşılaştırma kutusu ve localStorage geçmiş listesi eklettik.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">09 • Yapay Zekâ Sürecimiz (2/2)</span>
+          <h2>Hataları Nasıl Yakalayıp Düzelttik?</h2>
+          <p class="slide-sub">Yapay zekâ çıktılarını sorgulama, hata günlüğü ve test sonrası iyileştirmeler</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="img-card" data-zoom="sunum-gorseller/hatali-prompt.png">
+          <img src="sunum-gorseller/hatali-prompt.png" alt="Hatalı İstem ve Erişim Engeli" />
+          <div class="img-cap">Hata 1: Dosya Erişim & Yetki Engeli</div>
+          <div class="img-desc">Yapay zekâ eski dosyaya erişemedi; yeni proje klasörü açılarak sorun çözüldü.</div>
+        </div>
+        <div class="img-card" data-zoom="sunum-gorseller/prompt4.png">
+          <img src="sunum-gorseller/prompt4.png" alt="Kişisel İsim Temizliği" />
+          <div class="img-cap">Düzeltme 2: Kişisel Veri Temizliği</div>
+          <div class="img-desc">Açık depo kuralına aykırı kişi adı ve sahte telefon kaldırılıp staj içeriği güçlendirildi.</div>
+        </div>
+        <div class="img-card" data-zoom="sunum-gorseller/prompt5.png">
+          <img src="sunum-gorseller/prompt5.png" alt="localStorage Geçmiş Listesi" />
+          <div class="img-cap">Düzeltme 3: Kalıcılık & Silme</div>
+          <div class="img-desc">Cevabı Geçmişe Kaydet, F5 kalıcılığı, tek tek Sil ve Admin/Bot özellikleri eklendi.</div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Hata Günlüğü & İterasyon</span>
+        <span>Slayt 9 / 10</span>
+      </div>
+    </section>
+
+    <!-- SLAYT 10: EKİP & TEŞEKKÜR -->
+    <section class="slide" data-note="Sunumumuzu dinlediğiniz için çok teşekkür ederiz. Ekibimiz Seydi Enes Türk, Miraç Efe Varol, Yasin Şen ve Ali Arslan olarak her sorunuzu yanıtlamaya ve kodun istediğimiz bölümünü açıklamaya hazırız.">
+      <div class="slide-head">
+        <div>
+          <span class="pill">10 • Ekip & Kapanış</span>
+          <h2>Teşekkür Ederiz!</h2>
+          <p class="slide-sub">Sage Danışmanlık — Mülakata Değil, Geleceğine Hazırlan</p>
+        </div>
+        <img src="assets/sage-logo-full.png" alt="Sage Logo" style="height: 54px; object-fit: contain;" />
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 1rem;">
+        <div class="box" style="text-align: center;">
+          <div class="big-num" style="font-size: 1.35rem;">SE</div>
+          <h3>Seydi Enes Türk</h3>
+          <p>Geliştirici Ekip</p>
+        </div>
+        <div class="box" style="text-align: center;">
+          <div class="big-num" style="font-size: 1.35rem;">ME</div>
+          <h3>Miraç Efe Varol</h3>
+          <p>Geliştirici Ekip</p>
+        </div>
+        <div class="box" style="text-align: center;">
+          <div class="big-num" style="font-size: 1.35rem;">YŞ</div>
+          <h3>Yasin Şen</h3>
+          <p>Geliştirici Ekip</p>
+        </div>
+        <div class="box" style="text-align: center;">
+          <div class="big-num" style="font-size: 1.35rem;">AA</div>
+          <h3>Ali Arslan</h3>
+          <p>Geliştirici Ekip</p>
+        </div>
+      </div>
+
+      <div class="box navy" style="flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h3>Resmi Kanallarımız</h3>
+          <p>Instagram: <strong>@sagedns</strong> • TikTok: <strong>@sagedns</strong> • E-posta: <strong>sagedns27@gmail.com</strong></p>
+        </div>
+        <a href="https://aerosense1.github.io/sagednsm/" target="_blank" rel="noopener noreferrer" class="demo-link">aerosense1.github.io/sagednsm ↗</a>
+      </div>
+
+      <div class="slide-foot">
+        <span>Sage Danışmanlık • Sorularınızı Bekliyoruz</span>
+        <span>Slayt 10 / 10</span>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="dots" id="dots"></div>
+
+  <div class="notes-box" id="notesBox">
+    <strong>🗣️ Konuşma Notu (Slayt 1):</strong> <span id="noteText"></span>
+  </div>
+
+  <div class="lightbox" id="lightbox" title="Kapatmak için tıkla">
+    <img id="lightboxImg" src="" alt="Büyütülmüş Görsel" />
+  </div>
+
+  <script>
+    (function initDeck() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counterEl = document.getElementById('slideCounter');
+      const dotsEl = document.getElementById('dots');
+      const notesBox = document.getElementById('notesBox');
+      const noteText = document.getElementById('noteText');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      let current = 0;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Slayt ' + (idx + 1));
+        dot.addEventListener('click', () => showSlide(idx));
+        dotsEl.appendChild(dot);
+      });
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === current));
+        counterEl.textContent = (current + 1) + ' / ' + slides.length;
+        noteText.textContent = slides[current].getAttribute('data-note') || '';
+        notesBox.querySelector('strong').textContent = '🗣️ Konuşma Notu (Slayt ' + (current + 1) + '):';
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+      document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+      document.getElementById('toggleNotesBtn').addEventListener('click', () => notesBox.classList.toggle('hidden'));
+      document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+      document.getElementById('fullscreenBtn').addEventListener('click', () => {
+        const stage = document.getElementById('stage');
+        if (!document.fullscreenElement) {
+          stage.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen();
+        }
+      });
+
+      document.querySelectorAll('.img-card[data-zoom]').forEach(card => {
+        card.addEventListener('click', () => {
+          lightboxImg.src = card.getAttribute('data-zoom');
+          lightbox.classList.add('open');
+        });
+      });
+      lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') lightbox.classList.remove('open');
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          showSlide(current + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          showSlide(current - 1);
+        } else if (e.key.toLowerCase() === 'n') {
+          notesBox.classList.toggle('hidden');
+        } else if (e.key.toLowerCase() === 'f') {
+          document.getElementById('fullscreenBtn').click();
+        }
+      });
+
+      showSlide(0);
+    })();
+  </script>
+</body>
+</html>
