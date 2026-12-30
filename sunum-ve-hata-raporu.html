@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sage Danışmanlık | Sunum ve Prompt Hata Analizi Raporu</title>
+  <style>
+    :root {
+      --navy: #0f2234;
+      --sage: #4a7c59;
+      --sage-soft: #e6f2ea;
+      --gold: #c59b27;
+      --danger: #c0392b;
+      --danger-soft: #fdecea;
+      --text: #182635;
+      --muted: #556677;
+      --border: #d7e0ea;
+      --subtle: #f3f7fa;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 13mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.5;
+      font-size: 10.5pt;
+    }
+
+    /* Kapak */
+    .cover {
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 22px 24px;
+      background: linear-gradient(135deg, #f8fbfd 0%, #eef5f0 100%);
+      margin-bottom: 18px;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cover-logo {
+      height: 62px;
+      object-fit: contain;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-weight: 700;
+      font-size: 8.5pt;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 20pt;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    h2.section-title {
+      font-size: 14.5pt;
+      color: var(--navy);
+      border-left: 5px solid var(--sage);
+      padding-left: 10px;
+      margin: 18px 0 10px 0;
+      page-break-after: avoid;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 9.5pt;
+    }
+
+    .meta-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .meta-box strong {
+      color: var(--navy);
+      display: block;
+      font-size: 8.5pt;
+      margin-bottom: 2px;
+    }
+
+    /* Slayt Kartları */
+    .slide-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .slide-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .slide-card-head h3 {
+      font-size: 11.5pt;
+      color: var(--navy);
+    }
+
+    .slide-num {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .sub-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 9.2pt;
+    }
+
+    .sub-box strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    ul.clean {
+      padding-left: 16px;
+      font-size: 9.3pt;
+    }
+
+    ul.clean li {
+      margin-bottom: 3px;
+    }
+
+    table.comp {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.8pt;
+      margin-top: 4px;
+    }
+
+    .comp th, .comp td {
+      border: 1px solid var(--border);
+      padding: 5px 7px;
+      text-align: left;
+    }
+
+    .comp th {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .comp tr.hl {
+      background: var(--sage-soft);
+      font-weight: 700;
+    }
+
+    /* Görsel Galerisi */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .img-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      background: var(--subtle);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .img-item img {
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .img-item strong {
+      display: block;
+      font-size: 9pt;
+      color: var(--navy);
+    }
+
+    .img-item span {
+      font-size: 8.2pt;
+      color: var(--muted);
+    }
+
+    /* Hata Analizi Kartları */
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    .error-card {
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--danger);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .error-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .error-head h4 {
+      font-size: 10.5pt;
+      color: var(--navy);
+    }
+
+    .error-tag {
+      font-size: 7.8pt;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      white-space: nowrap;
+    }
+
+    .error-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      font-size: 8.8pt;
+    }
+
+    .e-col {
+      background: var(--subtle);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+
+    .e-col.fix {
+      background: var(--sage-soft);
+    }
+
+    .e-col strong {
+      display: block;
+      font-size: 8.2pt;
+      margin-bottom: 2px;
+      color: var(--navy);
+    }
+
+    .e-col.fix strong {
+      color: var(--sage);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #e6edf3;
+      font-size: 8.8pt;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- KAPAK -->
+  <section class="cover">
+    <div class="cover-top">
+      <div>
+        <span class="badge">Üretken Yapay Zekâ Araçları Dersi • Girişim No: 13</span>
+        <h1>SAGE DANIŞMANLIK</h1>
+        <p style="color: var(--sage); font-weight: 700; font-size: 11pt; margin-top: 3px;">
+          Mülakata Değil, Geleceğine Hazırlan — Final Sunumu &amp; Prompt Hata Analizi
+        </p>
+      </div>
+      <img src="assets/sage-logo-full.png" alt="Sage Danışmanlık Logo" class="cover-logo" />
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <strong>Geliştirici Ekip</strong>
+        Seydi Enes Türk • Miraç Efe Varol • Yasin Şen • Ali Arslan
+      </div>
+      <div class="meta-box">
+        <strong>Canlı Web Uygulaması &amp; Kanallar</strong>
+        aerosense1.github.io/sagednsm/ • @sagedns (IG &amp; TikTok) • sagedns27@gmail.com
+      </div>
+      <div class="meta-box">
+        <strong>Hedef Kitle &amp; Temel İşlev</strong>
+        Önlisans öğrencileri için staj/iş mülakatına hazırlık (Rastgele soru, cevap yazma ve örnek cevapla karşılaştırma)
+      </div>
+      <div class="meta-box">
+        <strong>Teknoloji &amp; Marka Renkleri</strong>
+        HTML, CSS, JavaScript &amp; localStorage • Gece Mavisi (#0F2234), Adaçayı Yeşili (#4A7C59), Altın (#C59B27)
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 1: YATIRIMCI SUNUMU (10 SLAYT) -->
+  <h2 class="section-title">Bölüm 1: Yatırımcı Sunumu (10 Slayt Özeti)</h2>
+
+  <div class="slide-card">
+    <div class="slide-card-head">
+      <h3>Kapak &amp; Marka Kimliği</h3>
+      <span class="slide-num">Slayt 1 / 10</span>
+    </div>
+    <p style="font-size: 9.3pt;">
+      <strong>Sage Danışmanlık</strong>; kalkan içine yerleştirilmiş yapraklı "S" amblemiyle güven ve büyümeyi simgeler.
+      Kurumsal kartvizit ve web arayüzünde Gece Mavisi, Adaçayı Yeşili ve Altın renk paleti tutarlı biçimde kullanılmıştır.
+    </p>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-card-head">
+      <h3>1. Hangi Sorunu Çözüyoruz?</h3>
+      <span class="slide-num">Slayt 2 / 10</span>
+    </div>
+    <div class="three-col">
+      <div class="sub-box"><strong>Mülakat Belirsizliği</strong>Önlisans öğrencileri staj ve ilk iş görüşmesine hangi sırayla, nasıl çalışacağını bilemiyor.</div>
+      <div class="sub-box"><strong>ATS Filtresine Takılan CV</strong>Anahtar kelime ve eylem fiili eksikliği nedeniyle özgeçmişler erken aşamada eleniyor.</div>
+      <div class="sub-box"><strong>Süre Stresi &amp; Dağınık Cevap</strong>90 saniyelik görüşme stresinde dolgu kelimeler artıyor, STAR yapısı kurulamıyor.</div>
+    </div>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-card-head">
+      <h3>2. Çözümümüz Ne?</h3>
+      <span class="slide-num">Slayt 3 / 10</span>
+    </div>
+    <div class="two-col">
+      <div class="sub-box">
+        <strong>5 Bütünleşik Modül</strong>
+        <ul class="clean">
+          <li>CV &amp; ATS Analizörü (.TXT yükleme + ilan eşleştirme)</li>
+          <li>Mülakat Simülatörü (90 sn sayaç, sesli prova, örnek cevap karşılaştırma)</li>
+          <li>Filtrelenebilir Soru Bankası &amp; 30 Sn Tanıtım &amp; Ön Yazı/Teşekkür Maili</li>
+        </ul>
+      </div>
+      <div class="sub-box">
+        <strong>Yönetim &amp; Destek Katmanı</strong>
+        <ul class="clean">
+          <li>Canlı Kariyer Hazırlık Karnesi (% ağırlıklı anlık skor)</li>
+          <li>Oturum Açma / Kayıt Ol, Giriş Kayıtları &amp; 👑 Admin Paneli</li>
+          <li>Sağ altta 7/24 cevap veren WhatsApp Kariyer Botu</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-card-head">
+      <h3>3 &amp; 4. Kimin İçin ve Kullanıcıya Ne Öğretiyor?</h3>
+      <span class="slide-num">Slayt 4 / 10</span>
+    </div>
+    <div class="two-col">
+      <div class="sub-box">
+        <strong>Kimin İçin?</strong>
+        Zorunlu veya gönüllü staj arayan önlisans öğrencileri (özellikle teknik/programcılık bölümleri) ve ilk işine başvuran yeni mezunlar.
+      </div>
+      <div class="sub-box">
+        <strong>Ne Öğretiyor?</strong>
+        ATS uyumlu CV yazmayı, STAR (Durum-Görev-Aksiyon-Sonuç) tekniğiyle cevap kurmayı, dolgu kelimeleri azaltmayı ve İK'ya doğru sorular sormayı.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-card-head">
+      <h3>Canlı Uygulama Gösterimi (Live Demo)</h3>
+      <span class="slide-num">Slayt 5 / 10</span>
+    </div>
+    <p style="font-size: 9.3pt; margin-bottom: 6px;">
+      <strong>Canlı Link:</strong> https://aerosense1.github.io/sagednsm/ (GitHub Pages • Sunucusuz • localStorage)
+    </p>
+    <div class="three-col">
+      <div class="sub-box"><strong>1. Kayıt &amp; Admin Paneli</strong>Kayıt ol, giriş saatini gör, ilk kullanıcıyla yönetici yetkisiyle üyeleri yönet.</div>
+      <div class="sub-box"><strong>2. CV &amp; Simülatör</strong>Staj ilanıyla CV eşleştir; rastgele soruya cevap yazıp örnek STAR cevabıyla karşılaştır.</div>
+      <div class="sub-box"><strong>3. F5 &amp; WhatsApp Botu</strong>Sayfa yenilenince tüm kayıtların korunduğunu göster; sağ alttan bota soru sor.</div>
+    </div>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-card-head">
+      <h3>5. Rakiplerimiz Kim ve Farkımız Ne?</h3>
+      <span class="slide-num">Slayt 6 / 10</span>
+    </div>
+    <table class="comp">
+      <thead>
+        <tr>
+          <th>Alternatif</th>
+          <th>Türkçe &amp; Önlisans</th>
+          <th>STAR + Karşılaştırma</th>
+          <th>ATS + İlan Uyumu</th>
+          <th>Maliyet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Klasik Blog &amp; Videolar</td><td>Kısmen</td><td>Yok (Pasif)</td><td>Yok</td><td>Ücretsiz</td></tr>
+        <tr><td>Birebir Özel Koçluk</td><td>Var</td><td>Manuel</td><td>Manuel</td><td>Yüksek Ücretli</td></tr>
+        <tr><td>Yabancı Platformlar</td><td>Yok (İngilizce)</td><td>Kısıtlı</td><td>Ücretli</td><td>Döviz Abonelik</td></tr>
+        <tr class="hl"><td>Sage Danışmanlık</td><td>%100 Türkçe &amp; Önlisans</td><td>Anlık Puan + Karşılaştırma</td><td>Anlık &amp; Ücretsiz</td><td>Ücretsiz / Freemium</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-card-head">
+      <h3>6. Para Nasıl Kazanacağız?</h3>
+      <span class="slide-num">Slayt 7 / 10</span>
+    </div>
+    <div class="three-col">
+      <div class="sub-box"><strong>1. Freemium Bireysel</strong>Temel modüller ücretsiz; birebir uzman CV revizyonu ve özel koçluk paketleri ücretli.</div>
+      <div class="sub-box"><strong>2. B2B MYO / Üniversite</strong>Meslek Yüksekokulları ve kariyer merkezlerine dönemlik toplu öğrenci lisansı.</div>
+      <div class="sub-box"><strong>3. Stajyer Eşleştirme</strong>Hazırlık puanı yüksek öğrencileri stajyer arayan firmalarla buluşturan sponsorlu alanlar.</div>
+    </div>
+  </div>
+
+  <div class="slide-card">
+    <div class="slide-card-head">
+      <h3>7. Yapay Zekâyı Nasıl Kullandık? &amp; Ekip</h3>
+      <span class="slide-num">Slayt 8–10 / 10</span>
+    </div>
+    <p style="font-size: 9.2pt;">
+      Giriş kartı, slogan ve renk paleti tasarımından başlayarak HTML/CSS/JS modüllerinin adım adım kodlanmasında ve hata ayıklamada üretken yapay zekâ kullanıldı.
+      Her çıktı grup tarafından test edilip düzeltildi. <strong>Ekip:</strong> Seydi Enes Türk, Miraç Efe Varol, Yasin Şen, Ali Arslan.
+    </p>
+  </div>
+
+  <!-- BÖLÜM 2: MARKA VE PROMPT EKRAN GÖRÜNTÜLERİ -->
+  <div class="page-break"></div>
+  <h2 class="section-title">Bölüm 2: Marka Görselleri ve Kullanılan Prompt Ekran Görüntüleri</h2>
+
+  <div class="img-grid">
+    <div class="img-item">
+      <img src="sunum-gorseller/logo.jpeg" alt="Sage Danışmanlık Logo" />
+      <strong>Resmi Marka Logosu (Logomuz)</strong>
+      <span>Kalkan içinde yapraklı "S" amblemi ve kurumsal tipografi.</span>
+    </div>
+    <div class="img-item">
+      <img src="sunum-gorseller/kartvizit.jpeg" alt="Sage Danışmanlık Kartvizit" />
+      <strong>Kurumsal Kartvizit (Logomuz)</strong>
+      <span>Dörtyol / Hatay konum, sagedns27@gmail.com, Instagram &amp; TikTok (@sagedns).</span>
+    </div>
+    <div class="img-item">
+      <img src="sunum-gorseller/prompt1.png" alt="Prompt 1" />
+      <strong>1. Prompt (1promt.png): Giriş Kartı &amp; Marka</strong>
+      <span>Çözülen sorun, hedef kitle, sloganlar ve renk paleti taslağı üretildi.</span>
+    </div>
+    <div class="img-item">
+      <img src="sunum-gorseller/prompt2.png" alt="Prompt 2" />
+      <strong>2. Prompt (promt2.png): Proje Başlangıcı</strong>
+      <span>1. hafta sonrası web sitesi geliştirme talebinin başlatılması.</span>
+    </div>
+    <div class="img-item">
+      <img src="sunum-gorseller/prompt3.png" alt="Prompt 3" />
+      <strong>3. Prompt (promt3.png): Kurumsal Kanallar</strong>
+      <span>Sage Danışmanlık adı, TikTok (@sagedns) ve kurumsal e-postanın siteye eklenmesi.</span>
+    </div>
+    <div class="img-item">
+      <img src="sunum-gorseller/hatali-prompt.png" alt="Hatalı Prompt" />
+      <strong>Hatalı Prompt (hatalı promt.png): Erişim Engeli</strong>
+      <span>Yapay zekânın mevcut dosya içeriğine erişemediği ve izin hatası aldığı adım.</span>
+    </div>
+    <div class="img-item">
+      <img src="sunum-gorseller/prompt4.png" alt="Prompt 4" />
+      <strong>4. Prompt (promt4.png): İsim Temizliği &amp; Odak</strong>
+      <span>Kişisel isimlerin kaldırılması ve staj/iş mülakatına hazırlık vurgusunun güçlendirilmesi.</span>
+    </div>
+    <div class="img-item">
+      <img src="sunum-gorseller/prompt5.png" alt="Prompt 5" />
+      <strong>5. Prompt (promptlar.png): localStorage Geçmiş</strong>
+      <span>Cevabı Geçmişe Kaydet, F5 kalıcılığı ve tek tek silme doğrulaması.</span>
+    </div>
+  </div>
+
+  <!-- BÖLÜM 3: PROMPT HATALARI VE NEDENLERİ -->
+  <div class="page-break"></div>
+  <h2 class="section-title">Bölüm 3: Promptlarda Yaşanan Hatalar, Nedenleri ve Çözümleri (Tek Tek)</h2>
+
+  <div class="error-card">
+    <div class="error-head">
+      <h4>1. Dosya Erişim &amp; İzin Reddi Hatası (hatalı promt.png)</h4>
+      <span class="error-tag">Erişim / Araç Hatası</span>
+    </div>
+    <div class="error-grid">
+      <div class="e-col"><strong>Hata Ne İdi?</strong>Yapay zekâ "Bu içeriğe erişimim yok gibi görünüyor" diyerek eski HTML dosyasının son 365 satırını okuyamadı ve logo ekleme isteğini yapamadı.</div>
+      <div class="e-col"><strong>Neden Oluştu?</strong>Dosya çalışma klasörü (workspace) dışında (`Downloads` klasöründe) duruyordu; paralel dosya okuma izinlerinden biri reddedilince güvenlik kuralı gereği o dosyaya tekrar erişilemedi.</div>
+      <div class="e-col fix"><strong>Nasıl Düzelttik?</strong>Proje `scratch\sage-danismanlik` çalışma klasörüne taşındı; okunamayan JS modülleri HTML eleman kimliklerine göre eksiksiz yeniden yazıldı.</div>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-head">
+      <h4>2. İlk Promptların Fazla Genel ve Eksik Kısıtlı Olması (promt2.png)</h4>
+      <span class="error-tag">İstem Belirsizliği</span>
+    </div>
+    <div class="error-grid">
+      <div class="e-col"><strong>Hata Ne İdi?</strong>"Bize uygun güzel bir web sitesi yap" gibi genel ifadeler nedeniyle yapay zekâ hangi teknolojiyi ve hangi modülleri yapacağını netleştiremedi.</div>
+      <div class="e-col"><strong>Neden Oluştu?</strong>İstemde veritabanı/sunucu yasağı, GitHub Pages şartı, önlisans hedef kitlesi ve 13. fikrin temel işlevi başta açıkça yazılmamıştı.</div>
+      <div class="e-col fix"><strong>Nasıl Düzelttik?</strong>Her modül için adım adım net istemler verildi (Örn. tek dosya HTML/CSS/JS, `localStorage`, önlisans staj odaklı sorular).</div>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-head">
+      <h4>3. Açık Depoda Kişisel Veri (İsim &amp; Telefon) Bulunması (promt4.png)</h4>
+      <span class="error-tag">Güvenlik &amp; Kural 5</span>
+    </div>
+    <div class="error-grid">
+      <div class="e-col"><strong>Hata Ne İdi?</strong>Yapay zekâ örnek CV ve "Adın Soyadın" placeholder'ına gerçek kişi ismi (`Enes Türk`) ve `0555 000 00 00` telefon örneği yerleştirdi.</div>
+      <div class="e-col"><strong>Neden Oluştu?</strong>Yapay zekâ gerçekçi örnek üretmek isterken sohbet geçmişindeki ismi kullandı; ancak yönerge Sayfa 11 herkese açık GitHub deposunda kişisel bilgiyi yasaklıyordu.</div>
+      <div class="e-col fix"><strong>Nasıl Düzelttik?</strong>Tüm placeholder ve örnek CV'lerden gerçek isim ile telefon numarası tamamen temizlenip genel ifadeler yazıldı.</div>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-head">
+      <h4>4. Örnek Cevap Butonunun Kullanıcı Cevabını Silmesi</h4>
+      <span class="error-tag">Temel İşlev Hatası</span>
+    </div>
+    <div class="error-grid">
+      <div class="e-col"><strong>Hata Ne İdi?</strong>"Örnek Güçlü Cevap" butonuna basınca kullanıcının yazdığı metin silinip yerine örnek cevap yazılıyordu; ikisi aynı anda kıyaslanamıyordu.</div>
+      <div class="e-col"><strong>Neden Oluştu?</strong>İstemde karşılaştırma mantığı belirtilmediği için yapay zekâ butonu sadece input doldurma (`value = sample`) şeklinde kodladı.</div>
+      <div class="e-col fix"><strong>Nasıl Düzelttik?</strong>Kullanıcının cevabını koruyan <strong>⚖️ Örnek Cevapla Karşılaştır</strong> butonu ve ayrı karşılaştırma kutusu eklendi.</div>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-head">
+      <h4>5. Doğrulanmamış İstatistik Üretilmesi (Yönerge Kural 6)</h4>
+      <span class="error-grid-tag error-tag">İçerik Doğrulama</span>
+    </div>
+    <div class="error-grid">
+      <div class="e-col"><strong>Hata Ne İdi?</strong>Modül 05 açıklamasında kaynaksız olarak "adayların %80'inin önüne geçirir" ifadesi üretildi.</div>
+      <div class="e-col"><strong>Neden Oluştu?</strong>Yapay zekâ ikna edici metin yazarken bilimsel kaynağı olmayan tahmini yüzde oranları uydurabiliyor.</div>
+      <div class="e-col fix"><strong>Nasıl Düzelttik?</strong>Yönerge Kural 6 gereği tüm metin tarandı ve kaynaksız "%80" oranı kaldırılıp sadeleştirildi.</div>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-head">
+      <h4>6. `localStorage` Geçmiş Listesi &amp; Tek Tek Silme Eksikliği (promptlar.png)</h4>
+      <span class="error-tag">Kalıcılık &amp; Ek 7</span>
+    </div>
+    <div class="error-grid">
+      <div class="e-col"><strong>Hata Ne İdi?</strong>İlk sürümde sadece genel puanlar saklanıyordu; kullanıcının yazdığı mülakat cevapları listelenip tek tek silinemiyordu.</div>
+      <div class="e-col"><strong>Neden Oluştu?</strong>Bölüm 5.2 ve Ek 7'deki "listeye ekleme, `localStorage` kalıcılığı ve silme" gereksinimi başlangıç isteminde tek tek istenmemişti.</div>
+      <div class="e-col fix"><strong>Nasıl Düzelttik?</strong><strong>💾 Cevabı Geçmişe Kaydet</strong>, <strong>Yükle</strong> ve satır bazlı <strong>🗑️ Sil</strong> butonları eklenip `F5` ile test edildi.</div>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-head">
+      <h4>7. Sosyal Medya Butonu Taşması, Fazla Yazı &amp; `JS Aktif` Rozeti</h4>
+      <span class="error-tag">Arayüz &amp; UX</span>
+    </div>
+    <div class="error-grid">
+      <div class="e-col"><strong>Hata Ne İdi?</strong>Instagram kartında açıklama uzayınca `Profili Aç ↗` butonu 2 satıra kırıldı; üstte geliştirici rozeti (`● JS Aktif`) ve gereksiz beyaz logo kutusu kaldı; yazılar boğucuydu.</div>
+      <div class="e-col"><strong>Neden Oluştu?</strong>CSS'de `.social-box .btn` için `white-space: nowrap` verilmemesi ve geliştirme/test bileşenlerinin son kullanıcı ekranından temizlenmemesi.</div>
+      <div class="e-col fix"><strong>Nasıl Düzelttik?</strong>Butonlar tek satıra sabitlendi, `JS Aktif` ve orta logo kutusu kaldırıldı, tüm metinler kısaltıldı, giriş arkasına saydam filigran logo eklendi.</div>
+    </div>
+  </div>
+
+  <div class="error-card">
+    <div class="error-head">
+      <h4>8. Eksik Etkileşim &amp; Yönetim Modülleri (3. Hafta Geri Bildirimleri)</h4>
+      <span class="error-tag">Kullanıcı Geri Bildirimi</span>
+    </div>
+    <div class="error-grid">
+      <div class="e-col"><strong>Hata Ne İdi?</strong>İlk testlerde Kayıt Ol / Giriş Yap, kullanıcı giriş zamanı kayıtları, Admin Paneli, sağ alt WhatsApp botu ve Ön Yazı'da Mail Gönder butonu yoktu.</div>
+      <div class="e-col"><strong>Neden Oluştu?</strong>İlk aşamada sadece 13. fikrin temel çekirdeği hedeflenmiş, kullanıcı yönetimi ve canlı bot desteği sonraki geri bildirimlerle ortaya çıkmıştı.</div>
+      <div class="e-col fix"><strong>Nasıl Düzelttik?</strong>Sunucusuz (`localStorage`) Kayıt/Giriş + Giriş Kayıtları + 👑 Admin Paneli + WhatsApp Kariyer Botu + `Mail ile Gönder` eklendi.</div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <span><strong>Sage Danışmanlık</strong> • Üretken Yapay Zekâ Araçları Final Raporu</span>
+    <span>Geliştirici Ekip: Seydi Enes Türk • Miraç Efe Varol • Yasin Şen • Ali Arslan</span>
+  </div>
+
+</body>
+</html>
